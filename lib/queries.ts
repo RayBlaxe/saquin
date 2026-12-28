@@ -13,6 +13,8 @@ import {
   BillStatus,
   BillType,
   RecurringBill,
+  SplitBill,
+  SplitBillSummary,
 } from '@/types'
 import { getStartOfMonth, getEndOfMonth } from '@/lib/formatters'
 import {
@@ -653,6 +655,37 @@ function computeNextBillDueDate(settledPeriod: string, cycle: BillCycle): string
     case 'ONE_TIME':
       return format(baseDate, 'yyyy-MM-dd')
   }
+}
+
+/** The signed-in user's split bills, newest first, with who has paid. */
+export async function fetchSplitBills(): Promise<SplitBillSummary[]> {
+  const sb = getSupabaseClient()
+  const { data: { session } } = await sb.auth.getSession()
+  const userId = session?.user?.id
+  if (!userId) return []
+
+  // Two queries: split_bills and split_bill_participants reference each other,
+  // so an embedded select would be ambiguous.
+  const [bills, participants] = await Promise.all([
+    sb
+      .from('split_bills')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false }),
+    sb
+      .from('split_bill_participants')
+      .select('id, split_bill_id, name, is_owner, paid')
+      .eq('user_id', userId)
+      .order('sort_order'),
+  ])
+  if (bills.error) throw bills.error
+  if (participants.error) throw participants.error
+
+  const people = (participants.data ?? []) as SplitBillSummary['participants']
+  return ((bills.data ?? []) as SplitBill[]).map((bill) => ({
+    ...bill,
+    participants: people.filter((p) => p.split_bill_id === bill.id),
+  }))
 }
 
 export async function fetchRecurringBills(): Promise<RecurringBill[]> {
