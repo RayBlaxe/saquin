@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AuthCard } from '@/components/auth/AuthCard'
+import { PriceNote } from '@/components/billing/PriceNote'
 import { FIELD_CLASS, FormError, FormField } from '@/components/shared/FormDialog'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -233,6 +234,7 @@ export default function RegisterPage() {
       <Suspense fallback={<RegisterFormSkeleton />}>
         <RegisterForm />
       </Suspense>
+      <PriceNote />
     </AuthCard>
   )
 }

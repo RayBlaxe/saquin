@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
+import { requireEntitlement } from '@/lib/entitlements'
 import { GEMINI_API_KEY } from '@/lib/supabase/config'
 import { getSupabaseServer } from '@/lib/supabase/server'
 import { sanitizeTransactionDate } from '@/lib/formatters'
@@ -28,6 +29,8 @@ export async function POST(request: NextRequest) {
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const formData = await request.formData()
     const rawFile = formData.get('image')

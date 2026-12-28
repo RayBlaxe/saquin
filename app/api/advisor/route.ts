@@ -8,6 +8,7 @@ import {
 } from '@google/genai'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { CATEGORY_EMOJI, DEFAULT_AI_RULES, INTERNAL_CATEGORIES, excludeBalanceAdjustments } from '@/lib/constants'
+import { requireEntitlement } from '@/lib/entitlements'
 import { sanitizeTransactionDate } from '@/lib/formatters'
 import { GEMINI_API_KEY } from '@/lib/supabase/config'
 import { getSupabaseServer } from '@/lib/supabase/server'
@@ -122,6 +123,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     const userId = user.id
+    const denied = await requireEntitlement(userId)
+    if (denied) return denied
 
     const body = await request.json().catch(() => null)
     const message: unknown = body?.message

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { requireEntitlement } from '@/lib/entitlements'
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } from '@/lib/supabase/config'
 
 async function getAuthUser() {
@@ -34,6 +35,8 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const admin = getAdmin()
     // 1. Coba dari tabel chat_messages
@@ -62,6 +65,8 @@ export async function POST(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const body = await request.json()
     const admin = getAdmin()
@@ -138,6 +143,8 @@ export async function PATCH(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const body = await request.json()
     const id = typeof body.id === 'string' ? body.id.trim() : ''
@@ -207,6 +214,8 @@ export async function DELETE() {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const admin = getAdmin()
     await admin.from('chat_messages').delete().eq('user_id', user.id)

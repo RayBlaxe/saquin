@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { DEFAULT_AI_RULES } from '@/lib/constants'
+import { requireEntitlement } from '@/lib/entitlements'
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } from '@/lib/supabase/config'
 
 async function getAuthUser() {
@@ -35,6 +36,8 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ rules_text: DEFAULT_AI_RULES })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const admin = getAdmin()
     const { data, error } = await admin
@@ -64,6 +67,8 @@ export async function POST(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const { rules_text } = await request.json()
     const admin = getAdmin()
