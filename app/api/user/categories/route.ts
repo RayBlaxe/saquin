@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { createClient, type User } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { CATEGORY_EMOJI, INTERNAL_CATEGORIES } from '@/lib/constants'
+import { requireEntitlement } from '@/lib/entitlements'
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } from '@/lib/supabase/config'
 
 async function getAuthUser() {
@@ -35,6 +36,8 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ categories: [] })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const admin = getAdmin()
     const { data, error } = await admin
@@ -292,6 +295,8 @@ export async function POST(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const body = await request.json()
     const { name, emoji = '📦', color = '#6B7280', parent_category = null, budget_bucket = 'needs' } = body
@@ -342,6 +347,8 @@ export async function DELETE(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const denied = await requireEntitlement(user.id)
+    if (denied) return denied
 
     const { searchParams } = new URL(request.url)
     const name = searchParams.get('name')

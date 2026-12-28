@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { HEALTH_SCORE_ANCHOR, getHealthLabel } from '@/components/dashboard/HealthScore'
+import { PlanStatusCard } from '@/components/billing/PlanStatusCard'
+import { HEALTH_SCORE_ANCHOR,getHealthLabel } from '@/components/dashboard/HealthScore'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { FIELD_CLASS, FormError, FormField } from '@/components/shared/FormDialog'
 import { PageHeader } from '@/components/shared/PageHeader'
@@ -262,6 +263,8 @@ export default function ProfilePage() {
             <p className="truncate text-sm text-muted-foreground">{email}</p>
           </div>
         </div>
+
+        <PlanStatusCard userId={user?.id} />
 
         {statsError && (
           <ErrorBanner

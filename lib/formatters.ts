@@ -61,6 +61,14 @@ export function formatDate(dateStr: string): string {
   })
 }
 
+/** Calendar date in WIB of a full timestamp: "29 Des 2026". */
+export function formatTimestampDate(timestamp: string): string {
+  return new Date(timestamp).toLocaleDateString('id-ID', {
+    day: 'numeric', month: 'short', year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  })
+}
+
 export function formatDateShort(dateStr: string): string {
   const d = new Date(dateStr + 'T00:00:00')
   return d.toLocaleDateString('id-ID', {

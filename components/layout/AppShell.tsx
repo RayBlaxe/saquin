@@ -24,6 +24,9 @@ function AppShellContent({ children }: Props) {
   const pathname = usePathname()
   const router = useRouter()
   const isAuthPage = pathname === '/login' || pathname === '/register'
+  // The paywall has no navigation: the rest of the app is still closed there.
+  const isBillingPage = pathname === '/billing'
+  const isBarePage = isAuthPage || isBillingPage
   const isAdvisorPage = pathname === '/advisor'
   const isNarrow = NARROW_ROUTES.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
@@ -44,7 +47,7 @@ function AppShellContent({ children }: Props) {
   // Global `N` shortcut for desktop quick entry. Ignored while typing or when
   // another modal is already open.
   useEffect(() => {
-    if (isAuthPage) return
+    if (isBarePage) return
     function handleKeyDown(e: KeyboardEvent) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
       if (e.key.toLowerCase() !== 'n') return
@@ -72,14 +75,16 @@ function AppShellContent({ children }: Props) {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isAuthPage])
+  }, [isBarePage])
 
-  if (isAuthPage) {
+  if (isBarePage) {
     return (
       <div className="min-h-dvh bg-background text-foreground">
-        <div className={GUTTER}>
-          <InstallPromptBanner />
-        </div>
+        {isAuthPage && (
+          <div className={GUTTER}>
+            <InstallPromptBanner />
+          </div>
+        )}
         <main>{children}</main>
       </div>
     )
