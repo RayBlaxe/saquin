@@ -29,6 +29,8 @@ const CREATE_WINDOW_MS = 30_000
 const CREATE_POLL_MS = 500
 /** How long a second request waits for the first one's QR before giving up. */
 const CREATE_WAIT_MS = 18_000
+/** How long after its creation an unpaid order is still checked with Fintar. */
+const RECONCILE_WINDOW_MS = 48 * 60 * 60_000
 
 export function toCheckoutOrder(order: PaymentOrderRow): CheckoutOrder {
   return {
@@ -115,9 +117,13 @@ export function coversOrder(order: PaymentOrderRow, amount: number | null): bool
   return amount !== null && amount >= order.amount
 }
 
-/** Bring a pending order up to date with Fintar. Unchanged when Fintar can't be reached. */
+/**
+ * Bring an unpaid order up to date with Fintar. Orders already closed here count
+ * too, since the money can arrive late. Unchanged when Fintar can't be reached.
+ */
 export async function reconcileOrder(order: PaymentOrderRow): Promise<PaymentOrderRow> {
-  if (order.status !== 'pending' || !order.provider_ref) return order
+  if (order.status === 'paid' || !order.provider_ref) return order
+  if (Date.now() - new Date(order.created_at).getTime() >= RECONCILE_WINDOW_MS) return order
   const transaction = await getFintarOrder(order.provider_ref)
   if (!transaction) return order
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
+import { enforceAiQuota } from '@/lib/aiQuota'
 import { GEMINI_API_KEY } from '@/lib/supabase/config'
 import { sanitizeTransactionDate } from '@/lib/formatters'
 import { computeBillTotal, parseQuantity, parseReceiptAmount } from '@/lib/splitBill'
@@ -124,6 +125,9 @@ export async function POST(request: NextRequest) {
         { status: 413 }
       )
     }
+
+    const overQuota = await enforceAiQuota(access.user.id, 'split_scan')
+    if (overQuota) return overQuota
 
     const base64 = Buffer.from(await rawFile.arrayBuffer()).toString('base64')
     const todayStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' })

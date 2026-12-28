@@ -28,24 +28,26 @@ async function findEventOrder(data: Record<string, unknown>) {
   return typeof providerRef === 'string' && providerRef ? findOrder('provider_ref', providerRef) : null
 }
 
-async function handleEvent({ id, type, data }: FintarEvent) {
-  if (type !== 'payment.paid' && type !== 'payment.expired' && type !== 'payment.failed') return
+/** True when the event is dealt with, or rightly ignored. False when Fintar should send it again. */
+async function handleEvent({ id, type, data }: FintarEvent): Promise<boolean> {
+  if (type !== 'payment.paid' && type !== 'payment.expired' && type !== 'payment.failed') return true
 
   const order = await findEventOrder(data)
   if (!order) {
     console.error('[payments/webhook] no order for event', id, type)
-    return
+    return false
   }
 
   if (type !== 'payment.paid') {
     await closePendingOrder(order, type === 'payment.expired' ? 'expired' : 'failed')
-    return
+    return true
   }
   if (data.status !== 'succeeded' || !coversOrder(order, parseFintarAmount(data.amount))) {
     console.error('[payments/webhook] payment does not match order', id, order.external_id, data.status, data.amount)
-    return
+    return false
   }
   await markOrderPaid(order, { paidAt: typeof data.paid_at === 'string' ? data.paid_at : null })
+  return true
 }
 
 // POST: Notifikasi dari Fintar. Publik; keasliannya dijamin oleh tanda tangan.
@@ -74,7 +76,9 @@ export async function POST(request: NextRequest) {
     // Recorded only once handled. The other way around, a failure in between
     // would make Fintar's retry look like a duplicate and lose the payment.
     // Handling is idempotent, so the same event arriving twice at once is fine.
-    await handleEvent(event)
+    if (!(await handleEvent(event))) {
+      return NextResponse.json({ error: 'Event gagal diproses.' }, { status: 500 })
+    }
 
     const { error: recordError } = await getSupabaseAdmin()
       .from('payment_events')

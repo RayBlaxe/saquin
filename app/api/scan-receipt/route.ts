@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
+import { enforceAiQuota } from '@/lib/aiQuota'
+import { BANK_PRESETS } from '@/lib/bankThemes'
 import { requireEntitlement } from '@/lib/entitlements'
 import { GEMINI_API_KEY } from '@/lib/supabase/config'
 import { getSupabaseServer } from '@/lib/supabase/server'
 import { sanitizeTransactionDate } from '@/lib/formatters'
 
-const ACCOUNT_ENUM = ['BCA','CIMB_NIAGA','CIMB_OCTO_PAY','SEABANK','SHOPEEPAY','GOPAY','DANA','CASH','MEGA_SYARIAH','HONEST_CARD','STOCKBIT','VOUCHER_MAP','E-WALLET','OTHER']
+const ACCOUNT_ENUM = [...Object.keys(BANK_PRESETS), 'E-WALLET', 'OTHER']
 const CATEGORY_ENUM = [
   'Makanan & Minuman','Transportasi','Belanja','Belanja Online','Hiburan','Kesehatan',
   'Pendidikan','Tagihan & Utilitas','Rumah Tangga','Asuransi','Olahraga','Perawatan Diri',
@@ -60,6 +62,9 @@ export async function POST(request: NextRequest) {
         { status: 413 }
       )
     }
+
+    const overQuota = await enforceAiQuota(user.id, 'scan')
+    if (overQuota) return overQuota
 
     const base64 = Buffer.from(bytes).toString('base64')
 

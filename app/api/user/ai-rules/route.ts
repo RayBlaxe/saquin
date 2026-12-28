@@ -6,6 +6,9 @@ import { DEFAULT_AI_RULES } from '@/lib/constants'
 import { requireEntitlement } from '@/lib/entitlements'
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } from '@/lib/supabase/config'
 
+/** The rules go into every advisor prompt, so their length is capped. */
+const MAX_RULES_CHARS = 4000
+
 async function getAuthUser() {
   const cookieStore = await cookies()
   const sb = createServerClient(
@@ -44,17 +47,14 @@ export async function GET() {
       .from('user_ai_rules')
       .select('rules_text')
       .eq('user_id', user.id)
-      .single()
-
-    if (!error && data?.rules_text) {
-      return NextResponse.json({ rules_text: data.rules_text })
+      .maybeSingle()
+    if (error) {
+      // Not the defaults: saving those from the editor would erase the user's rules.
+      console.error('[ai-rules] read failed', error.message)
+      return NextResponse.json({ error: 'Aturan AI gagal dimuat. Coba lagi.' }, { status: 500 })
     }
 
-    if (user.user_metadata?.ai_rules) {
-      return NextResponse.json({ rules_text: user.user_metadata.ai_rules })
-    }
-
-    return NextResponse.json({ rules_text: DEFAULT_AI_RULES })
+    return NextResponse.json({ rules_text: data?.rules_text || DEFAULT_AI_RULES })
   } catch {
     return NextResponse.json({ rules_text: DEFAULT_AI_RULES })
   }
@@ -70,25 +70,29 @@ export async function POST(request: NextRequest) {
     const denied = await requireEntitlement(user.id)
     if (denied) return denied
 
-    const { rules_text } = await request.json()
-    const admin = getAdmin()
+    const body = await request.json().catch(() => null)
+    const rules_text = body?.rules_text ?? ''
+    if (typeof rules_text !== 'string') {
+      return NextResponse.json({ error: 'Format aturan tidak valid.' }, { status: 422 })
+    }
+    if (rules_text.length > MAX_RULES_CHARS) {
+      return NextResponse.json(
+        { error: `Aturan terlalu panjang. Maksimal ${MAX_RULES_CHARS} karakter.` },
+        { status: 422 }
+      )
+    }
 
-    // 1. Simpan ke tabel user_ai_rules
-    const { error } = await admin
+    const { error } = await getAdmin()
       .from('user_ai_rules')
       .upsert({
         user_id: user.id,
-        rules_text: rules_text || '',
+        rules_text,
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id' })
-
-    // 2. Simpan juga ke user_metadata sebagai cadangan
-    await admin.auth.admin.updateUserById(user.id, {
-      user_metadata: {
-        ...user.user_metadata,
-        ai_rules: rules_text || ''
-      }
-    })
+    if (error) {
+      console.error('[ai-rules] save failed', error.message)
+      return NextResponse.json({ error: 'Aturan AI gagal disimpan. Coba lagi.' }, { status: 500 })
+    }
 
     return NextResponse.json({ success: true, rules_text })
   } catch (error: any) {

@@ -7,6 +7,8 @@ import {
   type Part,
 } from '@google/genai'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
+import { enforceAiQuota } from '@/lib/aiQuota'
+import { BANK_PRESETS } from '@/lib/bankThemes'
 import { CATEGORY_EMOJI, DEFAULT_AI_RULES, INTERNAL_CATEGORIES, excludeBalanceAdjustments } from '@/lib/constants'
 import { requireEntitlement } from '@/lib/entitlements'
 import { sanitizeTransactionDate } from '@/lib/formatters'
@@ -28,11 +30,7 @@ const MAX_MESSAGE_CHARS = 4000
 const MAX_HISTORY_ITEMS = 50
 const MAX_HISTORY_ITEM_CHARS = 8000
 
-const ACCOUNT_ENUM = [
-  'BCA', 'CIMB_NIAGA', 'CIMB_OCTO_PAY', 'SEABANK', 'SHOPEEPAY',
-  'GOPAY', 'DANA', 'CASH', 'MEGA_SYARIAH', 'HONEST_CARD', 'SPAYLATER', 'STOCKBIT',
-  'VOUCHER_MAP', 'E-WALLET', 'OTHER'
-]
+const ACCOUNT_ENUM = [...Object.keys(BANK_PRESETS), 'E-WALLET', 'OTHER']
 
 const FLOW_ENUM = ['EXPENSE', 'INCOME', 'TRANSFER_INTERNAL']
 
@@ -68,13 +66,7 @@ async function getFinancialSnapshotAndUserRules(sb: SupabaseClient, user: User) 
     const combinedCategories = Array.from(new Set([...DEFAULT_CATEGORY_ENUM, ...userCategories]))
 
     // Get custom user AI rules
-    let userRulesText = rulesData?.rules_text
-    if (!userRulesText && user.user_metadata?.ai_rules) {
-      userRulesText = user.user_metadata.ai_rules
-    }
-    if (!userRulesText) {
-      userRulesText = DEFAULT_AI_RULES
-    }
+    const userRulesText = rulesData?.rules_text || DEFAULT_AI_RULES
 
     const snapshot = `Saldo akun: ${balances}. Bulan ini: pemasukan Rp ${totalIncome.toLocaleString('id-ID')}, pengeluaran Rp ${totalExpense.toLocaleString('id-ID')}. Budget: ${budgetSummary || 'belum diset'}.`
 
@@ -141,6 +133,8 @@ export async function POST(request: NextRequest) {
     if (!Array.isArray(history)) {
       return NextResponse.json({ error: 'format riwayat chat tidak valid.' }, { status: 400 })
     }
+    const overQuota = await enforceAiQuota(userId, 'advisor')
+    if (overQuota) return overQuota
 
     const now = new Date()
     const todayStr = now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' }) // format YYYY-MM-DD

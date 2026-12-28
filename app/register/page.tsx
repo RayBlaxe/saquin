@@ -39,8 +39,8 @@ function RegisterForm() {
       return
     }
 
-    if (password.length < 6) {
-      setError('Password minimal 6 karakter')
+    if (password.length < 8) {
+      setError('Password minimal 8 karakter')
       return
     }
 
@@ -56,14 +56,14 @@ function RegisterForm() {
     const email = `${formattedUsername}@saquin.local`
 
     try {
-      // 1. Daftar hanya lewat Server API — di sanalah ALLOW_REGISTRATION / INVITE_CODE dicek.
+      // 1. Daftar hanya lewat Server API — di sanalah ALLOW_REGISTRATION / INVITE_CODE dicek
+      //    dan akun default dibuat.
       setStep(2)
       const trimmedInvite = inviteCode.trim()
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email,
           password,
           username: formattedUsername,
           ...(trimmedInvite ? { inviteCode: trimmedInvite } : {}),
@@ -71,19 +71,19 @@ function RegisterForm() {
       })
       const data = await res.json().catch(() => null)
       if (!res.ok || !data?.user?.id) {
-        const apiError = typeof data?.error === 'string' ? data.error : ''
-        if (/already (been )?registered/i.test(apiError)) {
-          throw new Error('Username sudah terdaftar. Silakan masuk lewat halaman login.')
-        }
-        throw new Error(apiError || 'Gagal membuat akun. Coba lagi.')
+        throw new Error(typeof data?.error === 'string' ? data.error : 'Gagal membuat akun. Coba lagi.')
       }
 
       // 2. Langsung Login agar mendapat sesi di browser
+      setStep(3)
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
-      if (signInError) throw signInError
+      if (signInError) {
+        console.error('Sign-in Error:', signInError)
+        throw new Error('Akun kamu sudah dibuat, tapi belum bisa masuk otomatis. Silakan masuk lewat halaman login.')
+      }
 
       const activeUserId: string = data.user.id
 
@@ -95,25 +95,6 @@ function RegisterForm() {
           email,
           created_at: new Date().toISOString()
         })
-      }
-
-      // 4. Seed Default Accounts
-      setStep(3)
-      if (activeUserId) {
-        const defaultAccounts = ['BCA', 'CASH', 'GOPAY', 'SHOPEEPAY', 'DANA', 'OTHER']
-        const accountsToInsert = defaultAccounts.map(name => ({
-          user_id: activeUserId,
-          account_name: name,
-          current_balance: 0
-        }))
-
-        const { error: seedError } = await supabase
-          .from('accounts')
-          .insert(accountsToInsert)
-        
-        if (seedError && seedError.code !== '23505') {
-          console.error('Seed Error:', seedError)
-        }
       }
 
       router.push('/')
@@ -159,7 +140,7 @@ function RegisterForm() {
             setPassword(e.target.value)
             if (error) setError('')
           }}
-          placeholder="Minimal 6 karakter"
+          placeholder="Minimal 8 karakter"
           autoComplete="new-password"
           className={FIELD_CLASS}
           required
@@ -201,7 +182,7 @@ function RegisterForm() {
 
       <Button type="submit" disabled={isLoading} className="h-11 w-full rounded-lg shadow-none">
         {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {!isLoading ? 'Buat akun' : step === 3 ? 'Menyiapkan buku kas...' : 'Mendaftarkan akun...'}
+        {!isLoading ? 'Buat akun' : step === 3 ? 'Akun siap, sedang masuk...' : 'Mendaftarkan akun...'}
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">

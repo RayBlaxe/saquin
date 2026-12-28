@@ -16,6 +16,7 @@ import { ErrorBanner } from '@/components/shared/StateFeedback'
 import { Button } from '@/components/ui/button'
 import { friendlyTransactionError } from '@/lib/errorMessages'
 import { extractDigits, formatAmountInput } from '@/lib/formatters'
+import { shrinkReceiptImage } from '@/lib/receiptImage'
 import { cn } from '@/lib/utils'
 
 const CONFIDENCE_META: Record<string, { label: string; className: string }> = {
@@ -97,7 +98,7 @@ export default function ScannerPage() {
     setError('')
     try {
       const fd = new FormData()
-      fd.append('image', file)
+      fd.append('image', await shrinkReceiptImage(file))
       const res = await fetch('/api/scan-receipt', { method: 'POST', body: fd })
 
       // The API can fail with a non-JSON body (proxy/HTML error page) — never

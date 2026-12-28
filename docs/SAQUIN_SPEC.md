@@ -28,9 +28,13 @@ SaquIn (rebrand dari RayFin) adalah aplikasi keuangan pribadi berbayar: catat tr
 - Bahasa UI: Indonesia santai-akrab, jelas, tanpa jargon teknis.
 - **Jangan** `git commit`, `git push`, atau menyentuh `.env.local`. Jangan menghapus file di luar scope.
 
-## 3. Skema DB (SUDAH diterapkan ke Supabase project SaquIn)
+## 3. Skema DB
 
-Migration: `supabase/migrations/20261229000000_saquin_base_schema.sql` (base) dan `..._20261229000100_billing_and_split_bill.sql`.
+Migration di `supabase/migrations/`, dijalankan berurutan:
+1. `20261229000000_saquin_base_schema.sql` — base schema.
+2. `20261229000100_billing_and_split_bill.sql` — billing dan split bill.
+3. `20261229000200_entitlement_rls.sql` — semua policy data mensyaratkan `public.is_entitled()`.
+4. `20261229000300_ai_quota_profile_rls.sql` — `profiles` SELECT own, INSERT `accounts` ikut mensyaratkan entitlement, tabel `ai_usage` + fungsi `consume_ai_quota` (service role only). Terapkan bersamaan dengan deploy kode registrasi yang membuat akun default di server.
 
 Billing:
 - `payment_orders(id, user_id, provider, provider_ref, external_id UNIQUE, customer_email, amount int, status pending|paid|expired|failed, qr_string, checkout_url, expires_at, paid_at, provider_payload jsonb, created_at, updated_at)`

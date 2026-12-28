@@ -45,6 +45,8 @@ Di Supabase SQL Editor pada project baru, jalankan berurutan:
 
 1. `supabase/migrations/20261229000000_saquin_base_schema.sql`
 2. `supabase/migrations/20261229000100_billing_and_split_bill.sql`
+3. `supabase/migrations/20261229000200_entitlement_rls.sql`: data hanya bisa diakses user yang sudah membayar
+4. `supabase/migrations/20261229000300_ai_quota_profile_rls.sql`: kuota AI harian dan profil privat
 
 File migrasi yang bertanggal lebih lama sudah digabung ke base schema, jadi tidak perlu dijalankan di project baru.
 

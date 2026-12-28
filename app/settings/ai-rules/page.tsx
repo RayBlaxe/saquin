@@ -56,7 +56,10 @@ export default function AiRulesPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ rules_text: rules }),
       })
-      if (!res.ok) throw new Error('Gagal menyimpan aturan')
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        throw new Error(typeof data?.error === 'string' ? data.error : 'Gagal menyimpan aturan')
+      }
       setStatusMsg('Aturan AI disimpan dan langsung aktif')
     } catch (err) {
       setErrorMsg(friendlyTransactionError(err, 'Gagal menyimpan aturan'))

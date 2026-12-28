@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { enforceAiQuota } from '@/lib/aiQuota'
 import { requireEntitlement } from '@/lib/entitlements'
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } from '@/lib/supabase/config'
+
+/** Each exchange stores two messages (question and answer), so twice the advisor's own limit. */
+const DAILY_MESSAGE_LIMIT = 160
 
 async function getAuthUser() {
   const cookieStore = await cookies()
@@ -39,20 +43,15 @@ export async function GET() {
     if (denied) return denied
 
     const admin = getAdmin()
-    // 1. Coba dari tabel chat_messages
     const { data, error } = await admin
       .from('chat_messages')
       .select('*')
       .eq('user_id', user.id)
       .order('created_at', { ascending: true })
 
-    if (!error && data) {
-      return NextResponse.json({ messages: data })
-    }
+    if (error) throw error
 
-    // 2. Fallback jika tabel belum dibuat di Supabase
-    const fallbackMessages = user.user_metadata?.chat_history || []
-    return NextResponse.json({ messages: fallbackMessages })
+    return NextResponse.json({ messages: data })
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
@@ -67,6 +66,9 @@ export async function POST(request: NextRequest) {
     }
     const denied = await requireEntitlement(user.id)
     if (denied) return denied
+
+    const overQuota = await enforceAiQuota(user.id, 'chat', DAILY_MESSAGE_LIMIT)
+    if (overQuota) return overQuota
 
     const body = await request.json()
     const admin = getAdmin()
@@ -86,15 +88,7 @@ export async function POST(request: NextRequest) {
       }))
 
       const { error } = await admin.from('chat_messages').insert(rows)
-      if (error) {
-        // Fallback simpan di user_metadata
-        await admin.auth.admin.updateUserById(user.id, {
-          user_metadata: {
-            ...user.user_metadata,
-            chat_history: body.messages
-          }
-        })
-      }
+      if (error) throw error
       return NextResponse.json({ success: true, count: rows.length })
     }
 
@@ -117,18 +111,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { data, error } = await admin.from('chat_messages').insert(row).select().single()
-    if (error) {
-      // Fallback update user_metadata
-      const currentHistory = user.user_metadata?.chat_history || []
-      const updatedHistory = [...currentHistory.slice(-50), message]
-      await admin.auth.admin.updateUserById(user.id, {
-        user_metadata: {
-          ...user.user_metadata,
-          chat_history: updatedHistory
-        }
-      })
-      return NextResponse.json({ message, fallback: true })
-    }
+    if (error) throw error
 
     return NextResponse.json({ message: data })
   } catch (error: any) {
@@ -183,24 +166,6 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ message: data })
     }
 
-    // Fallback update di user_metadata bila tabel / kolom belum tersedia
-    const currentHistory = Array.isArray(user.user_metadata?.chat_history)
-      ? user.user_metadata.chat_history
-      : []
-    const matchIndex = currentHistory.findIndex((m: any) => String(m.id) === id)
-    if (matchIndex !== -1) {
-      const updatedMsg = { ...currentHistory[matchIndex], ...updates }
-      const updatedHistory = [...currentHistory]
-      updatedHistory[matchIndex] = updatedMsg
-      await admin.auth.admin.updateUserById(user.id, {
-        user_metadata: {
-          ...user.user_metadata,
-          chat_history: updatedHistory,
-        },
-      })
-      return NextResponse.json({ message: updatedMsg, fallback: true })
-    }
-
     return NextResponse.json({ error: error?.message || 'Message not found' }, { status: 404 })
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 })
@@ -219,14 +184,6 @@ export async function DELETE() {
 
     const admin = getAdmin()
     await admin.from('chat_messages').delete().eq('user_id', user.id)
-
-    // Bersihkan fallback di metadata jika ada
-    await admin.auth.admin.updateUserById(user.id, {
-      user_metadata: {
-        ...user.user_metadata,
-        chat_history: []
-      }
-    })
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
