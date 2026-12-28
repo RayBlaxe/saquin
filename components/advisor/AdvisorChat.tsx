@@ -16,13 +16,13 @@ const SUGGESTIONS = [
   'Bagaimana kondisi keuangan bulan ini?',
 ]
 
-const STORAGE_KEY = 'rayfin_ai_chat_v1'
+const STORAGE_KEY = 'saquin_ai_chat_v1'
 
 const INITIAL_WELCOME: ChatMessage = {
   id: '0',
   role: 'assistant',
   type: 'TEXT',
-  content: 'Halo! Aku RayFin AI.\nKirim transaksi, misalnya "Beli bensin 30rb cash", atau tanyakan kondisi keuanganmu.',
+  content: 'Halo! Aku SaquIn AI.\nKirim transaksi, misalnya "Beli bensin 30rb cash", atau tanyakan kondisi keuanganmu.',
   timestamp: new Date(),
 }
 
@@ -466,7 +466,7 @@ export function AdvisorChat() {
           {loading && (
             <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              RayFin AI sedang berpikir...
+              SaquIn AI sedang berpikir...
             </div>
           )}
 

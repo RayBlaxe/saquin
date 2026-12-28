@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RayFin — Offline</title>
+    <title>SaquIn — Offline</title>
     <meta name="theme-color" content="#090D16" />
     <style>
       :root { color-scheme: dark; }
@@ -28,17 +28,9 @@
         padding: 28px;
         text-align: center;
       }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .logo {
         width: 56px;
         height: 56px;
-        border-radius: 16px;
-        background: #10b981;
-        color: #090d16;
-        font-weight: 800;
-        font-size: 20px;
         margin-bottom: 16px;
       }
       h1 { margin: 0 0 8px; font-size: 20px; }
@@ -48,8 +40,8 @@
         padding: 12px 16px;
         border: 0;
         border-radius: 14px;
-        background: #10b981;
-        color: #090d16;
+        background: #b4f461;
+        color: #0f3d3e;
         font-weight: 700;
         font-size: 14px;
         cursor: pointer;
@@ -59,9 +51,13 @@
   </head>
   <body>
     <main class="card">
-      <div class="badge">RF</div>
+      <!-- Inlined so it renders without the network. Same mark as icons/icon.svg. -->
+      <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="SaquIn">
+        <rect width="512" height="512" rx="116" fill="#0F3D3E" />
+        <path d="M340 176C322 147 292 133 254 133C206 133 172 160 172 197C172 236 206 247 256 257C310 268 342 283 342 317C342 354 307 379 256 379C217 379 187 365 170 336" fill="none" stroke="#B4F461" stroke-width="62" stroke-linecap="round" />
+      </svg>
       <h1>Kamu sedang offline</h1>
-      <p>RayFin butuh koneksi internet untuk memuat data terbaru dari akunmu. Cek koneksi lalu coba lagi.</p>
+      <p>SaquIn butuh koneksi internet untuk memuat data terbaru dari akunmu. Cek koneksi lalu coba lagi.</p>
       <button type="button" onclick="location.reload()">Coba Lagi</button>
     </main>
   </body>

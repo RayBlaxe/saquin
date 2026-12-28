@@ -10,13 +10,15 @@ import { Toaster } from '@/components/ui/toast'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'RayFin – Personal Finance',
-  description: 'Personal Expense & Budget Tracker',
+  title: 'SaquIn — Saku pintar, catatan rapi',
+  description:
+    'Saku pintar, catatan rapi. Catat transaksi, atur anggaran, pantau dompet dan aset, plus AI Advisor dan scan struk.',
+  applicationName: 'SaquIn',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'RayFin',
+    title: 'SaquIn',
   },
   formatDetection: { telephone: false },
 }

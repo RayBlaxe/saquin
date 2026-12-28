@@ -4,7 +4,6 @@
  */
 
 import type { Account, BillType, RecurringBill } from '@/types'
-import { ACCOUNT_LABELS } from '@/lib/constants'
 
 export interface BankTheme {
   name: string
@@ -12,6 +11,10 @@ export interface BankTheme {
   shortLabel?: string
   type: 'BANK' | 'E_WALLET' | 'CASH' | 'CREDIT_CARD' | 'PAYLATER' | 'INVESTMENT' | 'VOUCHER' | 'OTHER'
   primaryColor: string
+  /** File in public/logos/. */
+  logo?: string
+  /** Upper-case names that resolve to this preset; the longest match wins. */
+  aliases?: string[]
   // Subtle atmospheric card background styling (used by modals & shared surfaces)
   bgClass: string
   borderClass: string
@@ -20,345 +23,268 @@ export interface BankTheme {
   accentGlow: string
 }
 
-export const BANK_PRESETS: Record<string, BankTheme> = {
-  BCA: {
-    name: 'BCA',
-    label: 'Bank Central Asia (BCA)',
-    shortLabel: 'BCA',
-    type: 'BANK',
-    primaryColor: '#005BAA',
-    bgClass: 'bg-white dark:bg-[#111827]',
+// Class names are spelled out so Tailwind can find them.
+const TONES = {
+  blue: {
     borderClass: 'border-border hover:border-blue-300/80 dark:hover:border-blue-800/70',
     badgeBg: 'bg-blue-500/10 dark:bg-blue-400/10',
     badgeText: 'text-blue-700 dark:text-blue-300',
-    accentGlow: 'rgba(0, 91, 170, 0.12)',
   },
-  SEABANK: {
-    name: 'SEABANK',
-    label: 'SeaBank Indonesia',
-    shortLabel: 'SeaBank',
-    type: 'BANK',
-    primaryColor: '#FF5B00',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-orange-300/80 dark:hover:border-orange-800/70',
-    badgeBg: 'bg-orange-500/10 dark:bg-orange-400/10',
-    badgeText: 'text-orange-700 dark:text-orange-300',
-    accentGlow: 'rgba(255, 91, 0, 0.12)',
-  },
-  MANDIRI: {
-    name: 'MANDIRI',
-    label: 'Bank Mandiri',
-    shortLabel: 'Mandiri',
-    type: 'BANK',
-    primaryColor: '#003D79',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-sky-300/80 dark:hover:border-sky-800/70',
-    badgeBg: 'bg-sky-500/10 dark:bg-sky-400/10',
-    badgeText: 'text-sky-800 dark:text-sky-300',
-    accentGlow: 'rgba(0, 61, 121, 0.12)',
-  },
-  BNI: {
-    name: 'BNI',
-    label: 'Bank Negara Indonesia (BNI)',
-    shortLabel: 'BNI',
-    type: 'BANK',
-    primaryColor: '#006885',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-teal-300/80 dark:hover:border-teal-800/70',
-    badgeBg: 'bg-teal-500/10 dark:bg-teal-400/10',
-    badgeText: 'text-teal-800 dark:text-teal-300',
-    accentGlow: 'rgba(0, 104, 133, 0.12)',
-  },
-  BRI: {
-    name: 'BRI',
-    label: 'Bank Rakyat Indonesia (BRI)',
-    shortLabel: 'BRI',
-    type: 'BANK',
-    primaryColor: '#00529C',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-blue-300/80 dark:hover:border-blue-800/70',
-    badgeBg: 'bg-blue-500/10 dark:bg-blue-400/10',
-    badgeText: 'text-blue-800 dark:text-blue-300',
-    accentGlow: 'rgba(0, 82, 156, 0.12)',
-  },
-  JAGO: {
-    name: 'JAGO',
-    label: 'Bank Jago',
-    shortLabel: 'Bank Jago',
-    type: 'BANK',
-    primaryColor: '#F59E0B',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-amber-300/80 dark:hover:border-amber-800/70',
-    badgeBg: 'bg-amber-500/10 dark:bg-amber-400/10',
-    badgeText: 'text-amber-800 dark:text-amber-300',
-    accentGlow: 'rgba(245, 158, 11, 0.12)',
-  },
-  CIMB_NIAGA: {
-    name: 'CIMB_NIAGA',
-    label: 'CIMB Niaga',
-    shortLabel: 'CIMB Niaga',
-    type: 'BANK',
-    primaryColor: '#C8102E',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-red-300/80 dark:hover:border-red-800/70',
-    badgeBg: 'bg-red-500/10 dark:bg-red-400/10',
-    badgeText: 'text-red-700 dark:text-red-300',
-    accentGlow: 'rgba(200, 16, 46, 0.12)',
-  },
-  CIMB_OCTO_PAY: {
-    name: 'CIMB_OCTO_PAY',
-    label: 'CIMB OCTO Pay',
-    shortLabel: 'CIMB OCTO',
-    type: 'E_WALLET',
-    primaryColor: '#C8102E',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-red-300/80 dark:hover:border-red-800/70',
-    badgeBg: 'bg-red-500/10 dark:bg-red-400/10',
-    badgeText: 'text-red-700 dark:text-red-300',
-    accentGlow: 'rgba(200, 16, 46, 0.12)',
-  },
-  BSI: {
-    name: 'BSI',
-    label: 'Bank Syariah Indonesia (BSI)',
-    shortLabel: 'BSI',
-    type: 'BANK',
-    primaryColor: '#00A39D',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-teal-300/80 dark:hover:border-teal-800/70',
-    badgeBg: 'bg-teal-500/10 dark:bg-teal-400/10',
-    badgeText: 'text-teal-700 dark:text-teal-300',
-    accentGlow: 'rgba(0, 163, 157, 0.12)',
-  },
-  GOPAY: {
-    name: 'GOPAY',
-    label: 'GoPay',
-    shortLabel: 'GoPay',
-    type: 'E_WALLET',
-    primaryColor: '#00AED6',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-cyan-300/80 dark:hover:border-cyan-800/70',
-    badgeBg: 'bg-cyan-500/10 dark:bg-cyan-400/10',
-    badgeText: 'text-cyan-700 dark:text-cyan-300',
-    accentGlow: 'rgba(0, 174, 214, 0.12)',
-  },
-  SHOPEEPAY: {
-    name: 'SHOPEEPAY',
-    label: 'ShopeePay',
-    shortLabel: 'ShopeePay',
-    type: 'E_WALLET',
-    primaryColor: '#EE4D2D',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-orange-300/80 dark:hover:border-orange-800/70',
-    badgeBg: 'bg-orange-500/10 dark:bg-orange-400/10',
-    badgeText: 'text-orange-700 dark:text-orange-300',
-    accentGlow: 'rgba(238, 77, 45, 0.12)',
-  },
-  SPAYLATER: {
-    name: 'SPAYLATER',
-    label: 'SPayLater (Shopee)',
-    shortLabel: 'SPayLater',
-    type: 'PAYLATER',
-    primaryColor: '#F53D2D',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-orange-300/80 dark:hover:border-orange-800/70',
-    badgeBg: 'bg-orange-500/10 dark:bg-orange-400/10',
-    badgeText: 'text-orange-700 dark:text-orange-300',
-    accentGlow: 'rgba(245, 61, 45, 0.14)',
-  },
-  DANA: {
-    name: 'DANA',
-    label: 'DANA Wallet',
-    shortLabel: 'DANA',
-    type: 'E_WALLET',
-    primaryColor: '#118EEA',
-    bgClass: 'bg-white dark:bg-[#111827]',
+  sky: {
     borderClass: 'border-border hover:border-sky-300/80 dark:hover:border-sky-800/70',
     badgeBg: 'bg-sky-500/10 dark:bg-sky-400/10',
     badgeText: 'text-sky-700 dark:text-sky-300',
-    accentGlow: 'rgba(17, 142, 234, 0.12)',
   },
-  OVO: {
-    name: 'OVO',
-    label: 'OVO',
-    shortLabel: 'OVO',
-    type: 'E_WALLET',
-    primaryColor: '#4C2A86',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-purple-300/80 dark:hover:border-purple-800/70',
-    badgeBg: 'bg-purple-500/10 dark:bg-purple-400/10',
-    badgeText: 'text-purple-700 dark:text-purple-300',
-    accentGlow: 'rgba(76, 42, 134, 0.12)',
+  cyan: {
+    borderClass: 'border-border hover:border-cyan-300/80 dark:hover:border-cyan-800/70',
+    badgeBg: 'bg-cyan-500/10 dark:bg-cyan-400/10',
+    badgeText: 'text-cyan-700 dark:text-cyan-300',
   },
-  CASH: {
-    name: 'CASH',
-    label: 'Uang Tunai (Cash)',
-    shortLabel: 'Tunai',
-    type: 'CASH',
-    primaryColor: '#10B981',
-    bgClass: 'bg-white dark:bg-[#111827]',
+  teal: {
+    borderClass: 'border-border hover:border-teal-300/80 dark:hover:border-teal-800/70',
+    badgeBg: 'bg-teal-500/10 dark:bg-teal-400/10',
+    badgeText: 'text-teal-700 dark:text-teal-300',
+  },
+  emerald: {
     borderClass: 'border-border hover:border-emerald-300/80 dark:hover:border-emerald-800/70',
     badgeBg: 'bg-emerald-500/10 dark:bg-emerald-400/10',
     badgeText: 'text-emerald-700 dark:text-emerald-300',
-    accentGlow: 'rgba(16, 185, 129, 0.12)',
   },
-  MEGA_SYARIAH: {
-    name: 'MEGA_SYARIAH',
-    label: 'Kartu Kredit (Mega)',
-    shortLabel: 'Mega Syariah',
-    type: 'CREDIT_CARD',
-    primaryColor: '#8B5CF6',
-    bgClass: 'bg-slate-50 dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-purple-300/80 dark:hover:border-purple-700/60',
-    badgeBg: 'bg-purple-500/10 dark:bg-purple-400/15',
-    badgeText: 'text-purple-700 dark:text-purple-300',
-    accentGlow: 'rgba(139, 92, 246, 0.16)',
+  amber: {
+    borderClass: 'border-border hover:border-amber-300/80 dark:hover:border-amber-800/70',
+    badgeBg: 'bg-amber-500/10 dark:bg-amber-400/10',
+    badgeText: 'text-amber-800 dark:text-amber-300',
   },
-  HONEST_CARD: {
-    name: 'HONEST_CARD',
-    label: 'Kartu Kredit (Honest)',
-    shortLabel: 'Honest Card',
-    type: 'CREDIT_CARD',
-    primaryColor: '#E11D48',
-    bgClass: 'bg-slate-50 dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-rose-300/80 dark:hover:border-rose-700/60',
-    badgeBg: 'bg-rose-500/10 dark:bg-rose-400/15',
-    badgeText: 'text-rose-700 dark:text-rose-300',
-    accentGlow: 'rgba(225, 29, 72, 0.16)',
+  orange: {
+    borderClass: 'border-border hover:border-orange-300/80 dark:hover:border-orange-800/70',
+    badgeBg: 'bg-orange-500/10 dark:bg-orange-400/10',
+    badgeText: 'text-orange-700 dark:text-orange-300',
   },
-  STOCKBIT: {
-    name: 'STOCKBIT',
-    label: 'RDN Investasi (Stockbit)',
-    shortLabel: 'Stockbit RDN',
-    type: 'INVESTMENT',
-    primaryColor: '#10B981',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-emerald-300/80 dark:hover:border-emerald-800/70',
-    badgeBg: 'bg-emerald-500/10 dark:bg-emerald-400/10',
-    badgeText: 'text-emerald-700 dark:text-emerald-300',
-    accentGlow: 'rgba(16, 185, 129, 0.12)',
+  red: {
+    borderClass: 'border-border hover:border-red-300/80 dark:hover:border-red-800/70',
+    badgeBg: 'bg-red-500/10 dark:bg-red-400/10',
+    badgeText: 'text-red-700 dark:text-red-300',
   },
-  VOUCHER_MAP: {
-    name: 'VOUCHER_MAP',
-    label: 'Voucher MAP',
-    shortLabel: 'Voucher MAP',
-    type: 'VOUCHER',
-    primaryColor: '#E11D48',
-    bgClass: 'bg-white dark:bg-[#111827]',
+  rose: {
     borderClass: 'border-border hover:border-rose-300/80 dark:hover:border-rose-800/70',
     badgeBg: 'bg-rose-500/10 dark:bg-rose-400/10',
     badgeText: 'text-rose-700 dark:text-rose-300',
-    accentGlow: 'rgba(225, 29, 72, 0.12)',
   },
+  purple: {
+    borderClass: 'border-border hover:border-purple-300/80 dark:hover:border-purple-800/70',
+    badgeBg: 'bg-purple-500/10 dark:bg-purple-400/10',
+    badgeText: 'text-purple-700 dark:text-purple-300',
+  },
+  indigo: {
+    borderClass: 'border-border hover:border-indigo-300/80 dark:hover:border-indigo-700/60',
+    badgeBg: 'bg-indigo-500/10 dark:bg-indigo-400/15',
+    badgeText: 'text-indigo-700 dark:text-indigo-300',
+  },
+  slate: {
+    borderClass: 'border-border hover:border-muted-foreground/40',
+    badgeBg: 'bg-slate-500/10 dark:bg-slate-400/10',
+    badgeText: 'text-slate-700 dark:text-slate-300',
+  },
+}
+
+type Tone = keyof typeof TONES
+
+function makeTheme(
+  name: string,
+  label: string,
+  shortLabel: string,
+  type: BankTheme['type'],
+  primaryColor: string,
+  tone: Tone
+): BankTheme {
+  const isCard = type === 'CREDIT_CARD'
+  return {
+    name,
+    label,
+    shortLabel,
+    type,
+    primaryColor,
+    bgClass: isCard ? 'bg-slate-50 dark:bg-[#111827]' : 'bg-white dark:bg-[#111827]',
+    ...TONES[tone],
+    accentGlow: hexToRgba(primaryColor, isCard ? 0.16 : 0.12),
+  }
+}
+
+/** `logo` defaults to the slug of the key ("BANK_MEGA" → bank-mega.svg); null means none. */
+function preset(
+  name: string,
+  label: string,
+  shortLabel: string,
+  type: BankTheme['type'],
+  primaryColor: string,
+  tone: Tone,
+  aliases: string[],
+  logo: string | null = `${name.toLowerCase().replace(/_/g, '-')}.svg`
+): BankTheme {
+  return { ...makeTheme(name, label, shortLabel, type, primaryColor, tone), aliases, logo: logo ?? undefined }
+}
+
+// Order matters: it is the order in pickers and breaks ties between equally long aliases.
+const PRESET_LIST: BankTheme[] = [
+  // Banks
+  preset('BCA', 'Bank Central Asia (BCA)', 'BCA', 'BANK', '#005BAA', 'blue', ['BCA', 'BANK CENTRAL ASIA', 'MYBCA', 'M BCA', 'KLIKBCA', 'BCA MOBILE']),
+  preset('MANDIRI', 'Bank Mandiri', 'Mandiri', 'BANK', '#003D79', 'sky', ['MANDIRI', 'LIVIN']),
+  preset('BNI', 'Bank Negara Indonesia (BNI)', 'BNI', 'BANK', '#006885', 'teal', ['BNI', 'BANK NEGARA INDONESIA', 'WONDR']),
+  preset('BRI', 'Bank Rakyat Indonesia (BRI)', 'BRI', 'BANK', '#00529C', 'blue', ['BRI', 'BANK RAKYAT INDONESIA', 'BRIMO']),
+  preset('SEABANK', 'SeaBank Indonesia', 'SeaBank', 'BANK', '#FF5B00', 'orange', ['SEABANK', 'SEA BANK', 'SEA']),
+  preset('JAGO', 'Bank Jago', 'Bank Jago', 'BANK', '#F59E0B', 'amber', ['JAGO']),
+  preset('CIMB_NIAGA', 'CIMB Niaga', 'CIMB Niaga', 'BANK', '#C8102E', 'red', ['CIMB', 'CIMB NIAGA', 'NIAGA'], 'cimb.svg'),
+  preset('BSI', 'Bank Syariah Indonesia (BSI)', 'BSI', 'BANK', '#00A39D', 'teal', ['BSI', 'SYARIAH INDONESIA', 'BYOND']),
+  preset('BTN', 'Bank Tabungan Negara (BTN)', 'BTN', 'BANK', '#0A4A8F', 'blue', ['BTN', 'BANK TABUNGAN NEGARA']),
+  preset('PERMATA', 'Bank Permata', 'Permata', 'BANK', '#00A650', 'emerald', ['PERMATA']),
+  preset('DANAMON', 'Bank Danamon', 'Danamon', 'BANK', '#F58220', 'orange', ['DANAMON', 'D BANK']),
+  preset('MAYBANK', 'Maybank Indonesia', 'Maybank', 'BANK', '#D99A00', 'amber', ['MAYBANK', 'M2U']),
+  preset('OCBC', 'OCBC Indonesia', 'OCBC', 'BANK', '#E1251B', 'red', ['OCBC', 'NISP']),
+  preset('PANIN', 'Bank Panin', 'Panin', 'BANK', '#00539F', 'blue', ['PANIN']),
+  preset('BANK_MEGA', 'Bank Mega', 'Bank Mega', 'BANK', '#E8850C', 'orange', ['BANK MEGA']),
+  preset('BJB', 'Bank BJB (Jabar Banten)', 'BJB', 'BANK', '#005BAC', 'blue', ['BJB', 'BANK JABAR', 'JAWA BARAT']),
+  preset('JATENG', 'Bank Jateng', 'Bank Jateng', 'BANK', '#C8102E', 'red', ['JATENG', 'BANK JAWA TENGAH']),
+  preset('JATIM', 'Bank Jatim', 'Bank Jatim', 'BANK', '#D71920', 'red', ['JATIM', 'BANK JAWA TIMUR']),
+  preset('KALTIMTARA', 'Bankaltimtara', 'Kaltimtara', 'BANK', '#00843D', 'emerald', ['KALTIMTARA', 'BANKALTIMTARA', 'KALIMANTAN TIMUR']),
+  preset('SULSELBAR', 'Bank Sulselbar', 'Sulselbar', 'BANK', '#00529C', 'blue', ['SULSELBAR', 'SULAWESI SELATAN']),
+  preset('SUMUT', 'Bank Sumut', 'Bank Sumut', 'BANK', '#F26522', 'orange', ['SUMUT', 'SUMATERA UTARA']),
+  preset('SUMSELBABEL', 'Bank Sumsel Babel', 'Sumsel Babel', 'BANK', '#0054A6', 'blue', ['SUMSELBABEL', 'SUMSEL BABEL', 'SUMATERA SELATAN']),
+  preset('NAGARI', 'Bank Nagari', 'Bank Nagari', 'BANK', '#0B5FA5', 'blue', ['NAGARI']),
+  preset('ACEH', 'Bank Aceh Syariah', 'Bank Aceh', 'BANK', '#00764A', 'emerald', ['BANK ACEH', 'BANK ACEH SYARIAH']),
+  preset('DKI', 'Bank DKI (Bank Jakarta)', 'Bank DKI', 'BANK', '#E4002B', 'red', ['DKI', 'BANK DKI', 'BANK JAKARTA']),
+  preset('BANTEN', 'Bank Banten', 'Bank Banten', 'BANK', '#1D4E9E', 'blue', ['BANK BANTEN']),
+  preset('NTB', 'Bank NTB Syariah', 'NTB Syariah', 'BANK', '#007A4D', 'emerald', ['NTB', 'BANK NTB SYARIAH', 'NUSA TENGGARA BARAT']),
+  preset('NTT', 'Bank NTT', 'Bank NTT', 'BANK', '#0066B3', 'blue', ['NTT', 'BANK NTT', 'NUSA TENGGARA TIMUR']),
+  preset('PAPUA', 'Bank Papua', 'Bank Papua', 'BANK', '#D32F2F', 'red', ['BANK PAPUA']),
+  preset('MALUKU', 'Bank Maluku Malut', 'Bank Maluku', 'BANK', '#1565C0', 'blue', ['BANK MALUKU']),
+  preset('KALBAR', 'Bank Kalbar', 'Bank Kalbar', 'BANK', '#C62828', 'red', ['KALBAR', 'KALIMANTAN BARAT']),
+  preset('KALSEL', 'Bank Kalsel', 'Bank Kalsel', 'BANK', '#D99100', 'amber', ['KALSEL', 'KALIMANTAN SELATAN']),
+  preset('RIAU_KEPRI', 'Bank Riau Kepri Syariah', 'Riau Kepri', 'BANK', '#00833E', 'emerald', ['RIAU KEPRI', 'BANK RIAU', 'BRK SYARIAH']),
+  preset('MUAMALAT', 'Bank Muamalat', 'Muamalat', 'BANK', '#4B286D', 'purple', ['MUAMALAT']),
+  preset('BTPN', 'Bank BTPN (SMBC Indonesia)', 'BTPN', 'BANK', '#F36F21', 'orange', ['BTPN', 'SMBC']),
+  preset('JENIUS', 'Jenius (BTPN)', 'Jenius', 'BANK', '#009FCB', 'cyan', ['JENIUS']),
+  preset('SINARMAS', 'Bank Sinarmas', 'Sinarmas', 'BANK', '#E31E24', 'red', ['SINARMAS', 'SIMOBI']),
+  preset('KB_BUKOPIN', 'KB Bank (Bukopin)', 'KB Bank', 'BANK', '#D9A000', 'amber', ['KB BANK', 'KB BUKOPIN', 'BUKOPIN']),
+  preset('MESTIKA', 'Bank Mestika', 'Mestika', 'BANK', '#0B6E4F', 'emerald', ['MESTIKA']),
+  preset('ALLO', 'Allo Bank', 'Allo Bank', 'BANK', '#F7941E', 'orange', ['ALLO BANK', 'ALLOBANK']),
+  preset('BLU', 'blu by BCA Digital', 'blu', 'BANK', '#00A7D6', 'cyan', ['BLU', 'BLU BCA', 'BCA DIGITAL', 'BLU BY BCA', 'BLU BY BCA DIGITAL']),
+  preset('UOB', 'UOB Indonesia', 'UOB', 'BANK', '#0B2A63', 'blue', ['UOB', 'TMRW', 'UNITED OVERSEAS BANK']),
+  preset('SUPERBANK', 'Superbank', 'Superbank', 'BANK', '#4E9F2F', 'emerald', ['SUPERBANK', 'SUPER BANK']),
+  preset('BANK_SAQU', 'Bank Saqu', 'Bank Saqu', 'BANK', '#6C3FC5', 'purple', ['SAQU', 'BANK SAQU']),
+  preset('RAYA', 'Bank Raya', 'Bank Raya', 'BANK', '#0072BC', 'sky', ['BANK RAYA', 'RAYA DIGITAL']),
+  preset('NEO', 'Bank Neo Commerce', 'Neo Bank', 'BANK', '#D9A300', 'amber', ['BANK NEO', 'NEOBANK', 'NEO BANK', 'NEO COMMERCE', 'BANK NEO COMMERCE']),
+  preset('AMAR', 'Amar Bank', 'Amar Bank', 'BANK', '#D98E00', 'amber', ['AMAR BANK', 'BANK AMAR']),
+  preset('VICTORIA', 'Bank Victoria', 'Victoria', 'BANK', '#C4161C', 'red', ['VICTORIA']),
+  preset('MNC', 'MNC Bank', 'MNC Bank', 'BANK', '#00539B', 'blue', ['MNC', 'MNC BANK', 'MOTIONBANK']),
+  preset('OKE', 'OK Bank (Oke Indonesia)', 'OK Bank', 'BANK', '#F15A22', 'orange', ['OKE BANK', 'BANK OKE', 'OK BANK']),
+  preset('QNB', 'QNB Indonesia', 'QNB', 'BANK', '#6D1F63', 'purple', ['QNB']),
+  preset('CITIBANK', 'Citibank', 'Citibank', 'BANK', '#056DAE', 'sky', ['CITI', 'CITIBANK']),
+  preset('HSBC', 'HSBC Indonesia', 'HSBC', 'BANK', '#DB0011', 'red', ['HSBC']),
+  preset('STANDARD_CHARTERED', 'Standard Chartered', 'StanChart', 'BANK', '#0473EA', 'blue', ['STANDARD CHARTERED', 'STANCHART']),
+
+  // E-wallets
+  preset('GOPAY', 'GoPay', 'GoPay', 'E_WALLET', '#00AED6', 'cyan', ['GOPAY', 'GO PAY']),
+  preset('SHOPEEPAY', 'ShopeePay', 'ShopeePay', 'E_WALLET', '#EE4D2D', 'orange', ['SHOPEEPAY', 'SHOPEE PAY', 'SHOPEE'], 'shopee.svg'),
+  preset('DANA', 'DANA Wallet', 'DANA', 'E_WALLET', '#118EEA', 'sky', ['DANA']),
+  preset('OVO', 'OVO', 'OVO', 'E_WALLET', '#4C2A86', 'purple', ['OVO']),
+  preset('CIMB_OCTO_PAY', 'CIMB OCTO Pay', 'CIMB OCTO', 'E_WALLET', '#C8102E', 'red', ['OCTO', 'CIMB OCTO', 'OCTO PAY'], 'cimb.svg'),
+  preset('LINKAJA', 'LinkAja', 'LinkAja', 'E_WALLET', '#E82529', 'red', ['LINKAJA', 'LINK AJA']),
+  preset('ISAKU', 'i.saku', 'i.saku', 'E_WALLET', '#E31E26', 'red', ['ISAKU', 'I SAKU']),
+  preset('SAKUKU', 'Sakuku (BCA)', 'Sakuku', 'E_WALLET', '#0066AE', 'blue', ['SAKUKU']),
+
+  // PayLater
+  preset('SPAYLATER', 'SPayLater (Shopee)', 'SPayLater', 'PAYLATER', '#F53D2D', 'orange', ['SPAYLATER', 'SPAY LATER', 'SHOPEE PAYLATER', 'SHOPEE PAY LATER', 'SHOPEEPAY LATER'], 'spaylater.png'),
+  preset('GOPAY_LATER', 'GoPay Later', 'GoPay Later', 'PAYLATER', '#0090B2', 'cyan', ['GOPAY LATER', 'GOPAYLATER', 'GOPAY PAYLATER', 'GO PAY LATER']),
+  preset('KREDIVO', 'Kredivo', 'Kredivo', 'PAYLATER', '#E8850C', 'orange', ['KREDIVO']),
+  preset('AKULAKU', 'Akulaku PayLater', 'Akulaku', 'PAYLATER', '#E5262C', 'red', ['AKULAKU']),
+  preset('ATOME', 'Atome PayLater', 'Atome', 'PAYLATER', '#A89A00', 'amber', ['ATOME']),
+
+  // Everything else
+  preset('CASH', 'Uang Tunai (Cash)', 'Tunai', 'CASH', '#10B981', 'emerald', [], null),
+  preset('MEGA_SYARIAH', 'Kartu Kredit (Mega)', 'Mega Syariah', 'CREDIT_CARD', '#8B5CF6', 'purple', ['MEGA SYARIAH'], 'mega-syariah.png'),
+  preset('HONEST_CARD', 'Kartu Kredit (Honest)', 'Honest Card', 'CREDIT_CARD', '#E11D48', 'rose', ['HONEST'], 'honest.png'),
+  preset('STOCKBIT', 'RDN Investasi (Stockbit)', 'Stockbit RDN', 'INVESTMENT', '#10B981', 'emerald', ['STOCKBIT'], 'stockbit.png'),
+  preset('VOUCHER_MAP', 'Voucher MAP', 'Voucher MAP', 'VOUCHER', '#E11D48', 'rose', ['VOUCHER', 'VOUCHER MAP'], 'voucher-map.png'),
+]
+
+export const BANK_PRESETS: Record<string, BankTheme> = Object.fromEntries(
+  PRESET_LIST.map((theme) => [theme.name, theme])
+)
+
+/** Upper-case, with every run of punctuation or spaces collapsed to one space. */
+export function normalizeAccountName(value: string): string {
+  return (value || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim()
+}
+
+const ALIASES = PRESET_LIST.flatMap((theme) => (theme.aliases ?? []).map((alias) => ({ alias, theme })))
+
+// Words too common to identify a brand from a partial name.
+const GENERIC_NAME_WORDS = new Set([
+  'BANK', 'SYARIAH', 'DIGITAL', 'INDONESIA', 'MOBILE', 'TABUNGAN', 'SIMPANAN', 'DAERAH',
+  'PAY', 'LATER', 'PAYLATER', 'WALLET', 'DANA', 'CASH', 'KARTU', 'KREDIT', 'CARD',
+  'UTARA', 'SELATAN', 'TIMUR', 'BARAT', 'TENGAH',
+])
+
+function containsWords(text: string, words: string): boolean {
+  return ` ${text} `.includes(` ${words} `)
+}
+
+function matchAlias(input: string): BankTheme | null {
+  let best: { theme: BankTheme; weight: number } | null = null
+  for (const { alias, theme } of ALIASES) {
+    // Short aliases match whole words only: "JAGO" must not match "JAGOAN".
+    const found = alias.length > 5 ? input.includes(alias) : containsWords(input, alias)
+    // "Dana" also means funds ("DANA DARURAT BCA"), so any other brand beats it.
+    const weight = alias === 'DANA' ? 0 : alias.length
+    if (found && (!best || weight > best.weight)) best = { theme, weight }
+  }
+  if (best) return best.theme
+
+  // A partial name ("STANDARD") counts only when exactly one preset fits.
+  if (input.length < 4 || input.split(' ').every((word) => GENERIC_NAME_WORDS.has(word))) return null
+  const partial = new Set(ALIASES.filter(({ alias }) => containsWords(alias, input)).map(({ theme }) => theme))
+  return partial.size === 1 ? [...partial][0] : null
 }
 
 export function getBankTheme(accountName: string): BankTheme {
   const norm = (accountName || '').toUpperCase().trim()
+  const words = normalizeAccountName(norm)
 
-  // Match predefined presets
-  for (const [key, preset] of Object.entries(BANK_PRESETS)) {
-    if (norm === key || norm.includes(key)) {
-      return preset
-    }
-  }
+  const exact = BANK_PRESETS[norm] ?? BANK_PRESETS[words.replace(/ /g, '_')]
+  if (exact) return exact
 
-  // Match common Indonesian brand aliases
-  if (norm.includes('SEA')) return BANK_PRESETS.SEABANK
-  if (norm.includes('OCTO')) return BANK_PRESETS.CIMB_OCTO_PAY
-  if (norm.includes('CIMB')) return BANK_PRESETS.CIMB_NIAGA
-  if (norm.includes('VOUCHER')) return BANK_PRESETS.VOUCHER_MAP
-  if (norm === 'OTHER') {
-    return {
-      name: 'OTHER',
-      label: 'Lainnya',
-      shortLabel: 'Lainnya',
-      type: 'OTHER',
-      primaryColor: '#94A3B8',
-      bgClass: 'bg-white dark:bg-[#111827]',
-      borderClass: 'border-border hover:border-muted-foreground/40',
-      badgeBg: 'bg-slate-500/10 dark:bg-slate-400/10',
-      badgeText: 'text-slate-700 dark:text-slate-300',
-      accentGlow: 'rgba(100, 116, 139, 0.12)',
-    }
-  }
-  if (norm.includes('SYARIAH INDONESIA')) return BANK_PRESETS.BSI
-  if (norm.includes('GO-PAY')) return BANK_PRESETS.GOPAY
-  if (norm.includes('SHOPEE')) return BANK_PRESETS.SHOPEEPAY
+  if (norm === 'OTHER') return makeTheme('OTHER', 'Lainnya', 'Lainnya', 'OTHER', '#94A3B8', 'slate')
+
+  // OCTO wins over CIMB whatever the alias lengths.
+  if (/\bOCTO(?!BER)/.test(words)) return BANK_PRESETS.CIMB_OCTO_PAY
+
+  const byAlias = matchAlias(words)
+  if (byAlias) return byAlias
+
   if (norm.includes('MEGA')) return BANK_PRESETS.MEGA_SYARIAH
-  if (norm.includes('HONEST')) return BANK_PRESETS.HONEST_CARD
+
+  const custom = (type: BankTheme['type'], color: string, tone: Tone) =>
+    makeTheme(accountName, accountName, accountName, type, color, tone)
 
   // Investment accounts
   if (norm.includes('RDN') || norm.includes('INVESTASI') || norm.includes('BIBIT')) {
-    return {
-      name: accountName,
-      label: accountName,
-      shortLabel: accountName,
-      type: 'INVESTMENT',
-      primaryColor: '#10B981',
-      bgClass: 'bg-white dark:bg-[#111827]',
-      borderClass: 'border-border hover:border-emerald-300/80 dark:hover:border-emerald-800/70',
-      badgeBg: 'bg-emerald-500/10 dark:bg-emerald-400/10',
-      badgeText: 'text-emerald-700 dark:text-emerald-300',
-      accentGlow: 'rgba(16, 185, 129, 0.12)',
-    }
+    return custom('INVESTMENT', '#10B981', 'emerald')
   }
+
+  if (/PAY ?LATER/.test(words)) return custom('PAYLATER', '#EA580C', 'orange')
 
   // Credit cards based on keywords
-  if (
-    norm.includes('CARD') ||
-    norm.includes('KREDIT') ||
-    norm.includes('CREDIT') ||
-    norm.includes('KARTU') ||
-    norm.includes('CICILAN') ||
-    norm.includes('VISA') ||
-    norm.includes('MASTER')
-  ) {
-    const isVisa = norm.includes('VISA')
-    return {
-      name: accountName,
-      label: accountName,
-      shortLabel: accountName,
-      type: 'CREDIT_CARD',
-      primaryColor: isVisa ? '#2563EB' : '#6366F1',
-      bgClass: 'bg-slate-50 dark:bg-[#111827]',
-      borderClass: 'border-border hover:border-indigo-300/80 dark:hover:border-indigo-700/60',
-      badgeBg: 'bg-indigo-500/10 dark:bg-indigo-400/15',
-      badgeText: 'text-indigo-700 dark:text-indigo-300',
-      accentGlow: 'rgba(99, 102, 241, 0.16)',
-    }
+  if (/(CARD|KREDIT|CREDIT|KARTU|CICILAN|VISA|MASTER)/.test(norm)) {
+    return custom('CREDIT_CARD', norm.includes('VISA') ? '#2563EB' : '#6366F1', 'indigo')
   }
 
-  if (norm.includes('WALLET') || norm.includes('PAY') || norm.includes('OVO') || norm.includes('DANA') || norm.includes('GOPAY') || norm.includes('LINKAJA')) {
-    return {
-      name: accountName,
-      label: accountName,
-      shortLabel: accountName,
-      type: 'E_WALLET',
-      primaryColor: '#0EA5E9',
-      bgClass: 'bg-white dark:bg-[#111827]',
-      borderClass: 'border-border hover:border-sky-300/80 dark:hover:border-sky-800/70',
-      badgeBg: 'bg-sky-500/10 dark:bg-sky-400/10',
-      badgeText: 'text-sky-700 dark:text-sky-300',
-      accentGlow: 'rgba(14, 165, 233, 0.12)',
-    }
-  }
+  if (/(WALLET|PAY|OVO|DANA|GOPAY|LINKAJA)/.test(norm)) return custom('E_WALLET', '#0EA5E9', 'sky')
 
   if (norm.includes('CASH') || norm.includes('TUNAI') || norm.includes('DOMPET')) {
     return BANK_PRESETS.CASH
   }
 
-  // Default Bank
-  return {
-    name: accountName,
-    label: accountName,
-    shortLabel: accountName,
-    type: 'BANK',
-    primaryColor: '#64748B',
-    bgClass: 'bg-white dark:bg-[#111827]',
-    borderClass: 'border-border hover:border-muted-foreground/40',
-    badgeBg: 'bg-slate-500/10 dark:bg-slate-400/10',
-    badgeText: 'text-slate-700 dark:text-slate-300',
-    accentGlow: 'rgba(100, 116, 139, 0.12)',
-  }
+  return custom('BANK', '#64748B', 'slate')
 }
 
 // ── Shared Visual Language Tokens ───────────────────────────────────────────
@@ -393,7 +319,7 @@ export function isDebtAccountType(type: BankTheme['type']): boolean {
 export function isDebtAccountName(accountName: string): boolean {
   const norm = (accountName || '').toUpperCase().trim()
   if (!norm) return false
-  if (/(CARD|KREDIT|CREDIT|PAYLATER|CICILAN|VISA|MASTER)/.test(norm)) return true
+  if (/(CARD|KREDIT|CREDIT|PAY[ _-]?LATER|CICILAN|VISA|MASTER)/.test(norm)) return true
   return isDebtAccountType(getBankTheme(accountName).type)
 }
 
@@ -436,7 +362,7 @@ export function resolveBillCardAccount(
 
   const billWords = brandWords(bill.name, bill.provider)
   const scored = cards.map((name) => {
-    const words = brandWords(name, ACCOUNT_LABELS[name], getBankTheme(name).shortLabel)
+    const words = brandWords(name, BANK_PRESETS[name]?.label, getBankTheme(name).shortLabel)
     return { name, score: [...words].filter((w) => billWords.has(w)).length }
   })
   const best = Math.max(0, ...scored.map((c) => c.score))

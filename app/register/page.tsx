@@ -52,7 +52,7 @@ function RegisterForm() {
     setError('')
     
     const formattedUsername = username.trim().toLowerCase()
-    const email = `${formattedUsername}@rayfin.local`
+    const email = `${formattedUsername}@saquin.local`
 
     try {
       // 1. Daftar hanya lewat Server API — di sanalah ALLOW_REGISTRATION / INVITE_CODE dicek.

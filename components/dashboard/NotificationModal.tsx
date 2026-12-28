@@ -38,7 +38,7 @@ interface Props {
   onUnreadCountChange?: (count: number) => void
 }
 
-const READ_KEY = 'rayfin_read_notifications'
+const READ_KEY = 'saquin_read_notifications'
 
 export function NotificationModal({
   open,
@@ -184,7 +184,7 @@ export function NotificationModal({
       const perm = await Notification.requestPermission()
       setBrowserPermission(perm)
       if (perm === 'granted') {
-        new Notification('RayFin Notifications Aktif! ✨', {
+        new Notification('Notifikasi SaquIn aktif! ✨', {
           body: 'Kamu akan menerima peringatan keuangan langsung di perangkat ini.',
           icon: '/icons/icon-192x192.png',
         })

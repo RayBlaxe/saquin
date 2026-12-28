@@ -3,7 +3,7 @@
 import { useId } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Plus, Wallet } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
@@ -68,10 +68,9 @@ export function Sidebar({ onAddTransaction }: SidebarProps) {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-56 flex-col border-r border-border bg-card lg:flex">
       <Link href="/" className="mx-3 mt-4 flex h-10 items-center gap-2.5 rounded-lg px-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Wallet className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <span className="text-base font-semibold tracking-tight text-foreground">RayFin</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icons/icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
+        <span className="text-base font-semibold tracking-tight text-foreground">SaquIn</span>
       </Link>
 
       <div className="space-y-0.5 px-3 pt-4">

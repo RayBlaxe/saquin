@@ -17,7 +17,7 @@ function formatRows(transactions: Transaction[]) {
 }
 
 // 1. Export CSV
-export function exportCSV(transactions: Transaction[], filename = 'transaksi-rayfin.csv') {
+export function exportCSV(transactions: Transaction[], filename = 'transaksi-saquin.csv') {
   const rows = formatRows(transactions)
   if (rows.length === 0) {
     alert('Tidak ada transaksi untuk diekspor pada periode ini.')
@@ -52,7 +52,7 @@ export function exportCSV(transactions: Transaction[], filename = 'transaksi-ray
 }
 
 // 2. Export Excel (XLSX via SheetJS)
-export async function exportExcel(transactions: Transaction[], filename = 'transaksi-rayfin.xlsx') {
+export async function exportExcel(transactions: Transaction[], filename = 'transaksi-saquin.xlsx') {
   const rows = formatRows(transactions)
   if (rows.length === 0) {
     alert('Tidak ada transaksi untuk diekspor pada periode ini.')
@@ -82,7 +82,7 @@ export async function exportExcel(transactions: Transaction[], filename = 'trans
 }
 
 // 3. Export PDF (via jsPDF + jspdf-autotable)
-export async function exportPDF(transactions: Transaction[], filename = 'transaksi-rayfin.pdf', periodTitle = 'Laporan Transaksi') {
+export async function exportPDF(transactions: Transaction[], filename = 'transaksi-saquin.pdf', periodTitle = 'Laporan Transaksi') {
   if (transactions.length === 0) {
     alert('Tidak ada transaksi untuk diekspor pada periode ini.')
     return
@@ -101,7 +101,7 @@ export async function exportPDF(transactions: Transaction[], filename = 'transak
   doc.setFontSize(16)
   doc.setFont('helvetica', 'bold')
   doc.setTextColor(15, 23, 42) // slate-900
-  doc.text('RayFin 2.0 — Buku Kas Personal', 14, 15)
+  doc.text('SaquIn — Buku Kas Personal', 14, 15)
 
   doc.setFontSize(10)
   doc.setFont('helvetica', 'normal')
@@ -138,7 +138,7 @@ export async function exportPDF(transactions: Transaction[], filename = 'transak
       cellPadding: 2.5,
     },
     headStyles: {
-      fillColor: [5, 150, 105], // emerald-600
+      fillColor: [15, 61, 62], // brand teal
       textColor: [255, 255, 255],
       fontStyle: 'bold',
     },

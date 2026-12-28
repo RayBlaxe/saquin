@@ -1,57 +1,52 @@
 // lib/constants.ts
+import { BANK_PRESETS, type BankTheme } from '@/lib/bankThemes'
 import { AccountName, AssetType, BillCycle, BillType } from '@/types'
 
+const PRESET_THEMES = Object.values(BANK_PRESETS)
+
+function fromPresets(value: (theme: BankTheme) => string): Record<string, string> {
+  return Object.fromEntries(PRESET_THEMES.map((theme) => [theme.name, value(theme)]))
+}
+
 export const ACCOUNT_LABELS: Record<string, string> = {
-  BCA: 'BCA',
-  CIMB_NIAGA: 'CIMB Niaga',
+  ...fromPresets((theme) => theme.shortLabel ?? theme.label),
   CIMB_OCTO_PAY: 'CIMB OCTO Pay',
-  SEABANK: 'SeaBank',
-  SHOPEEPAY: 'ShopeePay',
   SPAYLATER: 'SPayLater (Shopee)',
-  GOPAY: 'GoPay',
-  DANA: 'DANA',
   CASH: 'Tunai',
   MEGA_SYARIAH: 'Kartu Kredit (Mega)',
   HONEST_CARD: 'Kartu Kredit (Honest)',
   KARTU_KREDIT: 'Kartu Kredit',
   STOCKBIT: 'RDN Investasi',
-  VOUCHER_MAP: 'Voucher MAP',
   'E-WALLET': 'E-Wallet',
   OTHER: 'Lainnya',
 }
 
+const TYPE_EMOJI: Record<BankTheme['type'], string> = {
+  BANK: '🏦',
+  E_WALLET: '📱',
+  PAYLATER: '🧾',
+  CREDIT_CARD: '💳',
+  CASH: '💵',
+  INVESTMENT: '📈',
+  VOUCHER: '🎟️',
+  OTHER: '🏛️',
+}
+
 export const ACCOUNT_LOGOS: Record<string, string> = {
-  BCA: '🏦',
-  CIMB_NIAGA: '🏦',
+  ...fromPresets((theme) => TYPE_EMOJI[theme.type]),
   CIMB_OCTO_PAY: '💳',
   SEABANK: '🌊',
   SHOPEEPAY: '🛍️',
-  SPAYLATER: '🧾',
   GOPAY: '🟢',
   DANA: '💙',
-  CASH: '💵',
   MEGA_SYARIAH: '💜',
   HONEST_CARD: '🍎',
-  STOCKBIT: '📈',
-  VOUCHER_MAP: '🎟️',
   'E-WALLET': '📱',
   OTHER: '🏛️',
 }
 
 export const ACCOUNT_COLORS: Record<string, string> = {
-  BCA: '#005BAA',
-  CIMB_NIAGA: '#CC0000',
-  CIMB_OCTO_PAY: '#CC0000',
-  SEABANK: '#00A0E3',
-  SHOPEEPAY: '#EE4D2D',
-  SPAYLATER: '#F53D2D',
-  GOPAY: '#00AA5B',
-  DANA: '#108EE9',
-  CASH: '#6B7280',
-  MEGA_SYARIAH: '#9333EA',
-  HONEST_CARD: '#E11D48',
-  STOCKBIT: '#10B981',
-  VOUCHER_MAP: '#E11D48',
+  ...fromPresets((theme) => theme.primaryColor),
   'E-WALLET': '#f59e0b',
   OTHER: '#94A3B8',
 }
@@ -59,7 +54,9 @@ export const ACCOUNT_COLORS: Record<string, string> = {
 // Legacy name list (kept for compatibility). Prefer isDebtAccountName() from
 // lib/bankThemes for new code, because accounts can also be created with custom
 // names (e.g. KARTU_KREDIT / "Kartu Kredit BCA").
-export const CREDIT_CARD_ACCOUNTS: AccountName[] = ['MEGA_SYARIAH', 'HONEST_CARD', 'SPAYLATER', 'KARTU_KREDIT' as AccountName]
+export const CREDIT_CARD_ACCOUNTS: AccountName[] = [
+  'MEGA_SYARIAH', 'HONEST_CARD', 'SPAYLATER', 'GOPAY_LATER', 'KREDIVO', 'AKULAKU', 'ATOME', 'KARTU_KREDIT',
+]
 
 // ── Balance adjustments ───────────────────────────────────────────────────────
 /** `raw_prompt` of the entries written by wallet balance calibration. */
@@ -258,7 +255,7 @@ Layanan AI (ChatGPT/OpenAI, Claude/Anthropic, Gemini, Cursor, top up token/kredi
 Biaya admin bank, biaya admin kartu kredit, bunga kartu kredit, dan biaya layanan bank selalu dimasukkan ke kategori "Biaya Admin".
 Cashback atau reward masuk ke kategori pemasukan "Cashback".
 Pembayaran atau pelunasan utang pribadi selalu dimasukkan ke kategori "Pelunasan Utang".
-Jika saya mentraktir/membayari orang lain (keluarga, Winda, teman, sepupu, adik, dll.), isi subkategori dengan format "Traktir (<siapa/orangnya>)" — misal "Traktir (Keluarga & Winda)". Pengeluaran pribadi biarkan subkategorinya kosong.
+Jika saya mentraktir/membayari orang lain (keluarga, pasangan, teman, sepupu, adik, dll.), isi subkategori dengan format "Traktir (<siapa/orangnya>)" — misal "Traktir (Keluarga & Pasangan)". Pengeluaran pribadi biarkan subkategorinya kosong.
 Jika saya menyebutkan instruksi kategori khusus secara langsung dalam percakapan, selalu patuhi kategori yang saya minta.`
 
 // ── Langganan & Tagihan (Recurring Bills) ─────────────────────────────────────

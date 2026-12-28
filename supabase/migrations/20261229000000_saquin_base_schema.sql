@@ -1,5 +1,5 @@
 -- ==============================================================================
--- SaquIn — Base schema (consolidated from the RayFin production schema + all
+-- SaquIn — Base schema (consolidated from the previous production schema + all
 -- earlier incremental migrations, cleaned up for a fresh project).
 -- Safe to run once on a brand-new project; every statement is idempotent.
 -- ==============================================================================

@@ -1,11 +1,19 @@
 export type FlowType = 'EXPENSE' | 'INCOME' | 'TRANSFER_INTERNAL'
 
-
+/** Preset keys from lib/bankThemes; users can also name their own wallets. */
 export type AccountName =
-  | 'BCA' | 'CIMB_NIAGA' | 'CIMB_OCTO_PAY' | 'SEABANK'
-  | 'SHOPEEPAY' | 'SPAYLATER' | 'GOPAY' | 'DANA' | 'CASH'
-  | 'MEGA_SYARIAH' | 'HONEST_CARD' | 'STOCKBIT'
-  | 'VOUCHER_MAP' | 'E-WALLET' | 'OTHER'
+  | 'BCA' | 'MANDIRI' | 'BNI' | 'BRI' | 'SEABANK' | 'JAGO' | 'CIMB_NIAGA' | 'BSI'
+  | 'BTN' | 'PERMATA' | 'DANAMON' | 'MAYBANK' | 'OCBC' | 'PANIN' | 'BANK_MEGA'
+  | 'BJB' | 'JATENG' | 'JATIM' | 'KALTIMTARA' | 'SULSELBAR' | 'SUMUT' | 'SUMSELBABEL'
+  | 'NAGARI' | 'ACEH' | 'DKI' | 'BANTEN' | 'NTB' | 'NTT' | 'PAPUA' | 'MALUKU' | 'KALBAR'
+  | 'KALSEL' | 'RIAU_KEPRI' | 'MUAMALAT' | 'BTPN' | 'JENIUS' | 'SINARMAS' | 'KB_BUKOPIN'
+  | 'MESTIKA' | 'ALLO' | 'BLU' | 'UOB' | 'SUPERBANK' | 'BANK_SAQU' | 'RAYA' | 'NEO'
+  | 'AMAR' | 'VICTORIA' | 'MNC' | 'OKE' | 'QNB' | 'CITIBANK' | 'HSBC' | 'STANDARD_CHARTERED'
+  | 'GOPAY' | 'SHOPEEPAY' | 'DANA' | 'OVO' | 'CIMB_OCTO_PAY' | 'LINKAJA' | 'ISAKU' | 'SAKUKU'
+  | 'SPAYLATER' | 'GOPAY_LATER' | 'KREDIVO' | 'AKULAKU' | 'ATOME'
+  | 'CASH' | 'MEGA_SYARIAH' | 'HONEST_CARD' | 'STOCKBIT' | 'VOUCHER_MAP'
+  | 'KARTU_KREDIT' | 'E-WALLET' | 'OTHER'
+  | (string & {})
 
 export type GoalCategory = 'EMERGENCY' | 'ASSET' | 'DREAM' | 'EDUCATION' | 'TRAVEL' | 'OTHER'
 export type AssetType = 'LIKUID' | 'TETAP' | 'INVESTASI' | 'SAHAM'

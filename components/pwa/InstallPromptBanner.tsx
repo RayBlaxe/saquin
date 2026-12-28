@@ -9,7 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-const DISMISSED_KEY = 'rayfin_install_banner_dismissed'
+const DISMISSED_KEY = 'saquin_install_banner_dismissed'
 
 function readDismissed(): boolean {
   try {
@@ -91,13 +91,13 @@ export function InstallPromptBanner() {
           </p>
         ) : isIOS ? (
           <p>
-            Instal RayFin di iOS: ketuk tombol{' '}
+            Instal SaquIn di iOS: ketuk tombol{' '}
             <Share className="inline h-4 w-4 align-text-bottom text-primary" aria-hidden="true" />{' '}
             <span className="font-semibold">Bagikan</span> lalu pilih{' '}
             <span className="font-semibold">&quot;Tambah ke Layar Utama&quot;</span>.
           </p>
         ) : (
-          <p>Instal aplikasi RayFin di HP untuk akses cepat & pengalaman layar penuh.</p>
+          <p>Instal aplikasi SaquIn di HP untuk akses cepat & pengalaman layar penuh.</p>
         )}
       </div>
 

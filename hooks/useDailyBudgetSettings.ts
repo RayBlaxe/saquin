@@ -10,7 +10,7 @@ export interface DailyBudgetSettings {
   useAutoGeneral: boolean
 }
 
-const STORAGE_KEY_PREFIX = 'rayfin_daily_budget_settings_'
+const STORAGE_KEY_PREFIX = 'saquin_daily_budget_settings_'
 
 const DEFAULT_SETTINGS: DailyBudgetSettings = {
   foodDailyLimit: 50000, // Rp 50.000 default for food
@@ -60,10 +60,10 @@ export function useDailyBudgetSettings() {
       }
     }
     window.addEventListener('storage', handleStorage)
-    window.addEventListener('rayfin_daily_budget_updated', loadSettings)
+    window.addEventListener('saquin_daily_budget_updated', loadSettings)
     return () => {
       window.removeEventListener('storage', handleStorage)
-      window.removeEventListener('rayfin_daily_budget_updated', loadSettings)
+      window.removeEventListener('saquin_daily_budget_updated', loadSettings)
     }
   }, [loadSettings, storageKey])
 
@@ -87,7 +87,7 @@ export function useDailyBudgetSettings() {
       setLocalSettings(updated)
       try {
         localStorage.setItem(storageKey, JSON.stringify(updated))
-        window.dispatchEvent(new Event('rayfin_daily_budget_updated'))
+        window.dispatchEvent(new Event('saquin_daily_budget_updated'))
       } catch (e) {
         console.error('Error saving daily budget settings', e)
       }

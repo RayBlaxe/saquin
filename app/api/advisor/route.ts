@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
 
     const { snapshot, userRulesText, categories } = await getFinancialSnapshotAndUserRules(sb, user)
 
-    const systemPrompt = `Kamu adalah RayFin AI Advisor — asisten keuangan pribadi cerdas dan akuntan pribadi.
+    const systemPrompt = `Kamu adalah SaquIn AI Advisor — asisten keuangan pribadi cerdas dan akuntan pribadi.
 Hari ini: ${dayName}, ${todayStr} (kemarin: ${yesterdayStr}).
 Snapshot keuangan pengguna saat ini: ${snapshot}
 
@@ -168,7 +168,7 @@ ATURAN KATEGORI TAMBAHAN:
 - "Penyesuaian Saldo" adalah kategori internal sistem (kalibrasi saldo); JANGAN pernah dipakai untuk draft transaksi pengguna.
 
 ATURAN SUBKATEGORI "TRAKTIR":
-- Jika pengguna mentraktir/membayari orang lain (keluarga, Winda, teman, sepupu, adik, dll.), isi field "subcategory" dengan format "Traktir (<siapa/orangnya>)" — contoh: "Traktir (Keluarga & Winda)", "Traktir (Sepupu & Adik)". Ini berlaku untuk semua kategori (Makanan & Minuman, Olahraga, Lifestyle & Dating, dll.).
+- Jika pengguna mentraktir/membayari orang lain (keluarga, pasangan, teman, sepupu, adik, dll.), isi field "subcategory" dengan format "Traktir (<siapa/orangnya>)" — contoh: "Traktir (Keluarga & Pasangan)", "Traktir (Sepupu & Adik)". Ini berlaku untuk semua kategori (Makanan & Minuman, Olahraga, Lifestyle & Dating, dll.).
 - Untuk pengeluaran pribadi pengguna sendiri, biarkan "subcategory" null/kosong.
 
 ATURAN UTAMA & EKSTRAKSI TRANSAKSI:

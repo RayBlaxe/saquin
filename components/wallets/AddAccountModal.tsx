@@ -1,12 +1,19 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { Loader2, Plus, Search } from 'lucide-react'
 import { BankLogo } from '@/components/shared/BankLogo'
 import { FIELD_CLASS, FormDialog, FormError, FormField, LABEL_CLASS } from '@/components/shared/FormDialog'
 import { Button } from '@/components/ui/button'
 import { walletName, walletType } from '@/components/wallets/walletDisplay'
-import { getAccountTypeLabel, isDebtAccountName } from '@/lib/bankThemes'
+import {
+  BANK_PRESETS,
+  getAccountTypeLabel,
+  isDebtAccountName,
+  normalizeAccountName,
+  type BankTheme,
+} from '@/lib/bankThemes'
+import { ACCOUNT_LABELS } from '@/lib/constants'
 import { friendlyTransactionError } from '@/lib/errorMessages'
 import { insertAccount } from '@/lib/queries'
 import { triggerRefresh } from '@/lib/realtimeEvents'
@@ -20,24 +27,36 @@ interface Props {
   onCreated: () => void
 }
 
-const PRESET_OPTIONS = [
-  { key: 'BCA', label: 'BCA', category: 'BANK' },
-  { key: 'MANDIRI', label: 'Mandiri', category: 'BANK' },
-  { key: 'BNI', label: 'BNI', category: 'BANK' },
-  { key: 'BRI', label: 'BRI', category: 'BANK' },
-  { key: 'SEABANK', label: 'SeaBank', category: 'BANK' },
-  { key: 'JAGO', label: 'Bank Jago', category: 'BANK' },
-  { key: 'CIMB_NIAGA', label: 'CIMB Niaga', category: 'BANK' },
-  { key: 'CIMB_OCTO_PAY', label: 'CIMB OCTO Pay', category: 'E_WALLET' },
-  { key: 'BSI', label: 'BSI Syariah', category: 'BANK' },
-  { key: 'GOPAY', label: 'GoPay', category: 'E_WALLET' },
-  { key: 'SHOPEEPAY', label: 'ShopeePay', category: 'E_WALLET' },
-  { key: 'SPAYLATER', label: 'SPayLater (Shopee)', category: 'PAYLATER' },
-  { key: 'DANA', label: 'DANA', category: 'E_WALLET' },
-  { key: 'OVO', label: 'OVO', category: 'E_WALLET' },
-  { key: 'CASH', label: 'Tunai (Cash)', category: 'CASH' },
-  { key: 'VOUCHER_MAP', label: 'Voucher MAP', category: 'VOUCHER' },
-  { key: 'KARTU_KREDIT', label: 'Kartu Kredit', category: 'CREDIT_CARD' },
+interface PresetOption {
+  key: string
+  label: string
+  /** Everything the search box matches against. */
+  search: string
+}
+
+function presetOption(key: string): PresetOption {
+  const theme = BANK_PRESETS[key]
+  const label = ACCOUNT_LABELS[key]
+  return {
+    key,
+    label,
+    search: normalizeAccountName([key, label, theme?.label, ...(theme?.aliases ?? [])].join(' ')),
+  }
+}
+
+function presetsOfType(type: BankTheme['type']) {
+  return Object.values(BANK_PRESETS)
+    .filter((theme) => theme.type === type)
+    .map((theme) => presetOption(theme.name))
+}
+
+const OTHER_GROUP = 'Lainnya'
+
+const PRESET_GROUPS = [
+  { title: 'Bank', options: presetsOfType('BANK') },
+  { title: 'E-Wallet', options: presetsOfType('E_WALLET') },
+  { title: 'PayLater', options: presetsOfType('PAYLATER') },
+  { title: OTHER_GROUP, options: ['CASH', 'VOUCHER_MAP', 'KARTU_KREDIT'].map(presetOption) },
 ]
 
 const DEFAULT_CARD_NAME = 'KARTU KREDIT'
@@ -60,6 +79,14 @@ export function AddAccountModal({
   const [balance, setBalance] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [query, setQuery] = useState('')
+
+  const search = normalizeAccountName(query)
+  const groups = PRESET_GROUPS.map((group) => ({
+    ...group,
+    options: group.options.filter((option) => option.search.includes(search)),
+  }))
+  const noMatch = groups.every((group) => group.options.length === 0)
 
   const isCustom = selectedPreset === 'CUSTOM'
   const isCard = selectedPreset === 'KARTU_KREDIT'
@@ -78,6 +105,13 @@ export function AddAccountModal({
     if (key === 'KARTU_KREDIT') {
       setCustomName(DEFAULT_CARD_NAME)
     }
+  }
+
+  const handleSelectCustom = () => {
+    setSelectedPreset('CUSTOM')
+    setError('')
+    // A search with no result is most likely the name they want.
+    if (noMatch) setCustomName(query.trim())
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -109,6 +143,7 @@ export function AddAccountModal({
       setSelectedPreset('BCA')
       setCustomName('')
       setBalance('')
+      setQuery('')
       onCreated()
       onClose()
     } catch (err) {
@@ -124,33 +159,71 @@ export function AddAccountModal({
       onClose={onClose}
       busy={loading}
       title="Tambah rekening / dompet"
-      description="Pilih bank, e-wallet, atau kartu kredit"
+      description="Pilih bank, e-wallet, PayLater, atau kartu kredit"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <fieldset>
           <legend className={LABEL_CLASS}>Bank / layanan</legend>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {PRESET_OPTIONS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                onClick={() => handleSelectPreset(p.key)}
-                aria-pressed={selectedPreset === p.key}
-                className={presetClass(selectedPreset === p.key)}
-              >
-                <BankLogo name={p.key} size="sm" />
-                <span className="w-full truncate">{p.label}</span>
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setSelectedPreset('CUSTOM')}
-              aria-pressed={isCustom}
-              className={presetClass(isCustom)}
-            >
-              <Plus className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              Lainnya
-            </button>
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              // Enter here must not add the wallet that happens to be selected.
+              onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
+              aria-label="Cari bank atau e-wallet"
+              placeholder="Cari bank atau e-wallet"
+              className={cn(FIELD_CLASS, 'pl-9')}
+            />
+          </div>
+
+          <div className="mt-2 max-h-[38dvh] space-y-3 overflow-y-auto overscroll-contain rounded-lg border border-border p-2">
+            {noMatch && (
+              <p role="status" className="text-sm text-muted-foreground">
+                Belum ada di daftar. Pilih Nama sendiri untuk menambahkannya.
+              </p>
+            )}
+            {groups.map(
+              (group) =>
+                (group.options.length > 0 || group.title === OTHER_GROUP) && (
+                  <div key={group.title} role="group" aria-label={group.title}>
+                    <p className="mb-1.5 text-xs font-medium text-muted-foreground">{group.title}</p>
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                      {group.options.map((p) => (
+                        <button
+                          key={p.key}
+                          type="button"
+                          onClick={() => handleSelectPreset(p.key)}
+                          aria-pressed={selectedPreset === p.key}
+                          className={presetClass(selectedPreset === p.key)}
+                        >
+                          <span className="flex h-9 items-center">
+                            <BankLogo name={p.key} size="sm" />
+                          </span>
+                          <span className="w-full truncate">{p.label}</span>
+                        </button>
+                      ))}
+                      {group.title === OTHER_GROUP && (
+                        <button
+                          type="button"
+                          onClick={handleSelectCustom}
+                          aria-pressed={isCustom}
+                          className={presetClass(isCustom)}
+                        >
+                          <span className="flex h-9 items-center">
+                            <Plus className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                          </span>
+                          <span className="w-full truncate">Nama sendiri</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )
+            )}
           </div>
         </fieldset>
 
@@ -164,7 +237,7 @@ export function AddAccountModal({
                 setCustomName(e.target.value)
                 if (error) setError('')
               }}
-              placeholder={isCard ? 'Contoh: KARTU KREDIT BCA' : 'Contoh: BANK BTN, PERMATA, LINKAJA'}
+              placeholder={isCard ? 'Contoh: KARTU KREDIT BCA' : 'Contoh: KOPERASI, CELENGAN'}
               className={cn(FIELD_CLASS, 'uppercase')}
               required
             />

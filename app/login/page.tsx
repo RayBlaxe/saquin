@@ -33,7 +33,7 @@ export default function LoginPage() {
     setError('')
 
     const formattedUsername = username.trim().toLowerCase()
-    const email = `${formattedUsername}@rayfin.local`
+    const email = `${formattedUsername}@saquin.local`
 
     try {
       const { error: signInError } = await supabase.auth.signInWithPassword({
