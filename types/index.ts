@@ -227,3 +227,80 @@ export interface BillWithMeta extends RecurringBill {
   isDueSoon: boolean
   monthlyEquivalent: number
 }
+
+// ── Split Bill ───────────────────────────────────────────
+
+export type SplitBillStatus = 'draft' | 'active' | 'settled'
+export type ContactType = 'whatsapp' | 'email'
+
+export interface SplitBill {
+  id: string
+  user_id?: string
+  title: string
+  merchant_name: string | null
+  receipt_date: string | null
+  subtotal: number
+  tax_amount: number
+  service_amount: number
+  discount_amount: number
+  other_fee: number
+  total: number
+  payer_participant_id: string | null
+  notes: string | null
+  status: SplitBillStatus
+  recorded_transaction_id: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface SplitBillParticipant {
+  id: string
+  split_bill_id: string
+  name: string
+  contact: string | null
+  contact_type: ContactType | null
+  is_owner: boolean
+  paid: boolean
+  paid_at: string | null
+  sort_order: number
+}
+
+export interface SplitBillItem {
+  id: string
+  split_bill_id: string
+  name: string
+  quantity: number
+  unit_price: number
+  total_price: number
+  sort_order: number
+}
+
+export interface SplitBillShare {
+  item_id: string
+  participant_id: string
+}
+
+export interface SplitBillDetail {
+  bill: SplitBill
+  participants: SplitBillParticipant[]
+  items: SplitBillItem[]
+  shares: SplitBillShare[]
+}
+
+/** A row in the split bill list. */
+export interface SplitBillSummary extends SplitBill {
+  participants: Pick<SplitBillParticipant, 'id' | 'split_bill_id' | 'name' | 'is_owner' | 'paid'>[]
+}
+
+/** What POST /api/split-bill/scan reads from a receipt photo. */
+export interface SplitBillScanResult {
+  merchant_name: string | null
+  receipt_date: string | null
+  items: { name: string; quantity: number; unit_price: number; total_price: number }[]
+  subtotal: number
+  tax: number
+  service: number
+  discount: number
+  other: number
+  total: number
+}

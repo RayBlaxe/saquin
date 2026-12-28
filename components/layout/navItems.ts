@@ -10,6 +10,7 @@ import {
   ReceiptText,
   Target,
   User,
+  Users,
   Wallet,
   type LucideIcon,
 } from 'lucide-react'
@@ -33,6 +34,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/', label: 'Dashboard', icon: LayoutDashboard },
       { href: '/transactions', label: 'Transaksi', icon: ArrowLeftRight },
       { href: '/wallets', label: 'Dompet', icon: Wallet },
+      { href: '/split-bill', label: 'Split Bill', icon: Users },
     ],
   },
   {

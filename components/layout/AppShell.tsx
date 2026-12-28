@@ -15,7 +15,7 @@ interface Props {
 }
 
 /** Forms, settings and the chat read better in a narrow column. */
-const NARROW_ROUTES = ['/profile', '/settings', '/scanner', '/advisor']
+const NARROW_ROUTES = ['/profile', '/settings', '/scanner', '/advisor', '/split-bill']
 
 /** Horizontal page gutter: 16px on mobile, 20px from md. Pages never add their own. */
 const GUTTER = 'px-4 md:px-5'
