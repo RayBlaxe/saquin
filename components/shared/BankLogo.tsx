@@ -2,7 +2,7 @@
 
 import React, { useState, type CSSProperties } from 'react'
 import { Banknote, CreditCard, TrendingUp, Ticket } from 'lucide-react'
-import { getBankTheme } from '@/lib/bankThemes'
+import { BANK_PRESETS, getBankTheme, isDebtAccountName, type BankTheme } from '@/lib/bankThemes'
 import { cn } from '@/lib/utils'
 
 interface BankLogoProps {
@@ -52,52 +52,31 @@ const MONOGRAM_PALETTES = [
   'bg-emerald-50 text-emerald-800 ring-emerald-600/15 dark:bg-emerald-950/80 dark:text-emerald-300 dark:ring-emerald-400/20',
 ] as const
 
+const TYPE_ICONS: Partial<Record<BankTheme['type'], IconVariant>> = {
+  CASH: 'cash',
+  INVESTMENT: 'investment',
+  VOUCHER: 'voucher',
+}
+
 function resolveLogo(name: string): LogoResolution {
   const norm = (name || '').toUpperCase().trim()
+  const theme = getBankTheme(name)
+  const icon = isDebtAccountName(name) ? 'card' : TYPE_ICONS[theme.type]
 
-  const image = (...files: string[]) => ({
-    sources: files.map((file) => `/logos/${file.includes('.') ? file : `${file}.svg`}`),
-  })
-
-  if (norm.includes('BCA')) return image('bca')
-  if (norm.includes('SEABANK') || norm.includes('SEA')) return image('seabank')
-  if (norm.includes('MANDIRI')) return image('mandiri')
-  if (norm.includes('BNI')) return image('bni')
-  if (norm.includes('BRI')) return image('bri')
-  if (norm.includes('JAGO')) return image('jago')
-  if (norm.includes('CIMB') || norm.includes('OCTO')) return image('cimb')
-  if (norm.includes('BSI') || norm.includes('SYARIAH INDONESIA')) return image('bsi')
-  if (norm.includes('GOPAY') || norm.includes('GO-PAY')) return image('gopay')
-  if (norm.includes('PAYLATER')) return { ...image('spaylater.png'), icon: 'card' }
-  if (norm.includes('SHOPEEPAY') || norm.includes('SHOPEE')) return image('shopee')
-  if (norm.includes('DANA')) return image('dana')
-  if (norm.includes('OVO')) return image('ovo')
-
-  if (norm.includes('CASH') || norm.includes('TUNAI') || norm.includes('DOMPET')) {
-    return { sources: [], icon: 'cash' }
+  let files: string[] = []
+  const preset = BANK_PRESETS[theme.name]
+  if (preset) {
+    if (preset.logo) files = [preset.logo]
+    if (preset.name === 'HONEST_CARD') files.push('mastercard.svg')
+  } else if (norm.includes('RDN')) {
+    files = ['stockbit.png']
+  } else if (norm.includes('VISA')) {
+    files = ['visa.svg']
+  } else if (norm.includes('MASTER')) {
+    files = ['mastercard.svg']
   }
 
-  if (norm.includes('STOCKBIT') || norm.includes('RDN')) return { ...image('stockbit.png'), icon: 'investment' }
-  if (norm.includes('INVESTASI') || norm.includes('BIBIT')) return { sources: [], icon: 'investment' }
-
-  if (norm.includes('VOUCHER')) return { ...image('voucher-map.png'), icon: 'voucher' }
-
-  if (norm.includes('HONEST')) return { ...image('honest.png', 'mastercard'), icon: 'card' }
-  if (norm.includes('MEGA')) return { ...image('mega-syariah.png'), icon: 'card' }
-  if (norm.includes('VISA')) return image('visa')
-  if (norm.includes('MASTER')) return image('mastercard')
-
-  if (
-    norm.includes('CARD') ||
-    norm.includes('CREDIT') ||
-    norm.includes('KREDIT') ||
-    norm.includes('KARTU') ||
-    norm.includes('CICILAN')
-  ) {
-    return { sources: [], icon: 'card' }
-  }
-
-  return { sources: [] }
+  return { sources: files.map((file) => `/logos/${file}`), icon }
 }
 
 const ICONS: Record<IconVariant, typeof CreditCard> = {
@@ -120,7 +99,8 @@ function getMonogram(name: string): string {
   if (tokens.length >= 2) {
     return `${tokens[0][0]}${tokens[1][0]}`
   }
-  return tokens[0].slice(0, 2)
+  // Three-letter bank codes (BTN, BJB, DKI) read better whole.
+  return tokens[0].slice(0, tokens[0].length === 3 ? 3 : 2)
 }
 
 function getPaletteClass(name: string): string {

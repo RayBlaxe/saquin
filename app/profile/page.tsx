@@ -94,7 +94,7 @@ export default function ProfilePage() {
 
   const displayName = user?.username || process.env.NEXT_PUBLIC_USER_NAME || 'Pengguna'
   const initials = displayName.slice(0, 2).toUpperCase()
-  const email = user?.email || `${displayName.toLowerCase()}@rayfin.local`
+  const email = user?.email || `${displayName.toLowerCase()}@saquin.local`
 
   // 1. Calculate 50/30/20 Breakdown identical to Dashboard
   const countedTransactions = useMemo(() => excludeBalanceAdjustments(transactions), [transactions])
@@ -232,7 +232,7 @@ export default function ProfilePage() {
       // Clear all local storage caches
       clearLocalUserData()
       try {
-        localStorage.removeItem('rayfin_ai_chat_v1')
+        localStorage.removeItem('saquin_ai_chat_v1')
         if (user) localStorage.removeItem(`${LOCAL_DAILY_SETTINGS_PREFIX}${user.id}`)
       } catch {}
 

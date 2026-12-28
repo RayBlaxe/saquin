@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="80" fill="#4f46e5"/>
-  <text x="256" y="340" font-size="280" text-anchor="middle" font-family="system-ui, sans-serif">💰</text>
-  <text x="256" y="460" font-size="60" font-weight="bold" text-anchor="middle" font-family="system-ui, sans-serif" fill="white" opacity="0.9">RayFin</text>
-</svg>
+  <rect width="512" height="512" rx="116" fill="#0F3D3E"/>
+  <!-- Glyph stays inside the maskable safe zone (radius 205 from the center). -->
+  <path d="M340 176C322 147 292 133 254 133C206 133 172 160 172 197C172 236 206 247 256 257C310 268 342 283 342 317C342 354 307 379 256 379C217 379 187 365 170 336" fill="none" stroke="#B4F461" stroke-width="62" stroke-linecap="round"/></svg>

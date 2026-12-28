@@ -26,14 +26,14 @@ export const EMPTY_USER_SETTINGS: UserSettingsValues = {
   last_used_account: null,
 }
 
-export const LOCAL_DAILY_SETTINGS_PREFIX = 'rayfin_daily_budget_settings_'
+export const LOCAL_DAILY_SETTINGS_PREFIX = 'saquin_daily_budget_settings_'
 
 // Base names only — always go through userScopedKey(). Older versions stored
 // data under the bare names, shared by everyone on the device. Nobody can tell
 // whose data that is, so it is never read or uploaded, only removed on logout.
-export const LOCAL_FINANCIAL_SETTINGS_KEY = 'rayfin_financial_settings_v1'
-export const LOCAL_LIABILITIES_KEY = 'rayfin_personal_liabilities_v1'
-const LOCAL_LAST_ACCOUNT_KEY = 'rayfin_last_account_v1'
+export const LOCAL_FINANCIAL_SETTINGS_KEY = 'saquin_financial_settings_v1'
+export const LOCAL_LIABILITIES_KEY = 'saquin_personal_liabilities_v1'
+const LOCAL_LAST_ACCOUNT_KEY = 'saquin_last_account_v1'
 
 export function userScopedKey(baseKey: string, userId: string): string {
   return `${baseKey}:${userId}`

@@ -1,6 +1,6 @@
 /**
  * lib/financialEngine.ts
- * Quantitative Financial Engine for RayFin:
+ * Quantitative Financial Engine for SaquIn:
  * - Hybrid Baseline Denominator (B_eff) for 50/30/20 to prevent naive early-month cashflow timing mismatches
  * - Time-pacing analysis (Day of month vs budget consumption)
  * - 4-Pillar Composite Financial Health Score (0-100)
