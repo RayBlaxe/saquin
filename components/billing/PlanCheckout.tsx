@@ -256,7 +256,7 @@ export function PlanCheckout({ configured, needsEmail, defaultEmail, initialOrde
       ) : (
         <>
           <p className="inline-flex rounded-md bg-hero-accent px-2.5 py-1 text-xs font-semibold text-hero">
-            Promo peluncuran · Hemat {PLAN_DISCOUNT_PERCENT}%
+            Promo peluncuran · slot terbatas
           </p>
           <h2 className="mt-5 text-base font-semibold">{PLAN.name}</h2>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3">

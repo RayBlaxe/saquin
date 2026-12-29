@@ -35,7 +35,7 @@ function PriceReceipt() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-semibold tracking-tight text-foreground">Paket {PLAN.name}</h3>
           <p className="rounded-md bg-hero-accent px-2.5 py-1 text-xs font-semibold text-hero">
-            Promo peluncuran · Hemat {PLAN_DISCOUNT_PERCENT}%
+            Promo peluncuran · slot terbatas
           </p>
         </div>
 

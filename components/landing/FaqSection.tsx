@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 const QUESTIONS = [
   {
     question: 'Harus bayar tiap bulan?',
-    answer: `Tidak. Kamu bayar ${formatRupiah(PLAN.price)} satu kali, lalu semua fitur bisa dipakai selamanya.`,
+    answer: `Tidak. Selama promo masih berjalan, kamu cukup bayar ${formatRupiah(PLAN.price)} (harga normal ${formatRupiah(PLAN.priceNormal)}) satu kali, lalu semua fitur bisa dipakai selamanya — tanpa tagihan bulanan.`,
   },
   {
     question: 'Bagaimana cara bayarnya?',
