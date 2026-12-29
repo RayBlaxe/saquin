@@ -108,11 +108,13 @@ export function computeSplit(
   }))
 
   let itemsTotal = 0
+  let hasAssignedItem = false
   for (const item of items) {
     const price = toRupiah(item.total_price)
     itemsTotal += price
     const assigned = new Set(shares.filter((s) => s.item_id === item.id).map((s) => s.participant_id))
     const sharers = people.filter((p) => assigned.has(p.participantId))
+    if (sharers.length > 0) hasAssignedItem = true
     const amounts = allocateByWeight(price, sharers.map(() => 1))
     sharers.forEach((person, i) => {
       person.subtotal += amounts[i]
@@ -121,9 +123,13 @@ export function computeSplit(
   }
 
   const assignedSubtotal = people.reduce((sum, p) => sum + p.subtotal, 0)
-  // While items are still unassigned, a discount can't take anyone below zero.
-  const adjustmentPool = Math.max(total - itemsTotal, -assignedSubtotal)
-  const adjustments = allocateByWeight(adjustmentPool, people.map((p) => p.subtotal))
+  // With nothing assigned yet nobody owes tax/service; the whole bill stays in
+  // `difference` until at least one item has someone. Otherwise fees follow
+  // each person's subtotal (equal weights only for an assigned free item).
+  const adjustmentPool = hasAssignedItem ? Math.max(total - itemsTotal, -assignedSubtotal) : 0
+  const adjustments = hasAssignedItem
+    ? allocateByWeight(adjustmentPool, people.map((p) => p.subtotal))
+    : people.map(() => 0)
   people.forEach((person, i) => {
     person.adjustments = adjustments[i]
     person.total = person.subtotal + adjustments[i]

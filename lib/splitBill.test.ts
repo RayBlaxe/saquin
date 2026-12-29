@@ -48,6 +48,18 @@ test('a person without items stays listed at zero', () => {
   assert.deepEqual(result.perParticipant[1].items, [])
 })
 
+test('with nothing assigned yet, nobody owes anything (fees included)', () => {
+  const result = computeSplit(
+    { total: 85800 },
+    people('a', 'b', 'c'),
+    [item('x', 28000), item('y', 40000), item('z', 10000)],
+    []
+  )
+  assert.deepEqual(totals(result), [0, 0, 0])
+  assert.deepEqual(result.perParticipant.map((p) => p.adjustments), [0, 0, 0])
+  assert.equal(result.difference, 85800)
+})
+
 test('with only free items the fees are split equally', () => {
   const result = computeSplit({ total: 10001 }, people('a', 'b'), [item('x', 0)], share('x', 'a'))
   assert.deepEqual(totals(result), [5001, 5000])
