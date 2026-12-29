@@ -11,7 +11,7 @@ Tripay menutup pendaftaran baru; SaquIn memakai **Fintar** (dulu Kasera Pay).
    - `ft_test_...` untuk sandbox (langsung aktif setelah daftar).
    - `ft_live_...` untuk produksi (aktif setelah verifikasi KYC).
 3. Di **Developer → Webhook** (lakukan di mode yang sama dengan API key):
-   - URL: `https://saquin.vercel.app/api/payments/webhook`
+   - URL: `https://saquin.rapikan.id/api/payments/webhook`
    - Event: `payment.paid`, `payment.expired`, `payment.failed`
    - Salin **signing secret** untuk mode tersebut.
 4. Set ke Vercel (contoh produksi):

@@ -13,7 +13,7 @@ Semua rahasia **hanya** diisi di Vercel Environment Variables (dan `.env.local` 
 | `SUMOPOD_BASE_URL` | Tidak | Live (default): `https://api-pay.sumopod.com`. Sandbox: `https://api-pay-sandbox.sumopod.com`. |
 | `SUMOPOD_WEBHOOK_SECRET` | Ya* | Signing secret webhook, `whsec_...`. |
 | `SUMOPOD_WEBHOOK_TOKEN` | Ya* | Token webhook, `whtok_...`. |
-| `NEXT_PUBLIC_SITE_URL` | Tidak | Domain tujuan kembali dari halaman pembayaran. Default `https://saquin.vercel.app`. |
+| `NEXT_PUBLIC_SITE_URL` | Tidak | Domain tujuan kembali dari halaman pembayaran. Default `https://saquin.rapikan.id`. |
 
 \* Cukup salah satu; pakai `SUMOPOD_WEBHOOK_SECRET` kalau bisa. Kalau secret terisi, tanda tangan wajib valid dan token diabaikan. Kalau dua-duanya kosong, webhook menolak semua request (503).
 
@@ -21,7 +21,7 @@ Semua rahasia **hanya** diisi di Vercel Environment Variables (dan `.env.local` 
 
 1. **Settings → API Key**: buat API key, simpan sebagai `SUMOPOD_API_KEY`.
 2. **Settings → Webhook**:
-   - URL: `https://saquin.vercel.app/api/payments/webhook/sumopod`
+   - URL: `https://saquin.rapikan.id/api/payments/webhook/sumopod`
    - Salin signing secret (`whsec_...`) dan/atau token (`whtok_...`).
 3. Set ke Vercel (contoh produksi):
    ```bash

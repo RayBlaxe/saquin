@@ -9,7 +9,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { ProviderTransaction } from '@/lib/payments/types'
 
 const DEFAULT_BASE_URL = 'https://api-pay.sumopod.com'
-const DEFAULT_SITE_URL = 'https://saquin.vercel.app'
+const DEFAULT_SITE_URL = 'https://saquin.rapikan.id'
 /** Together with Fintar's timeout this has to stay below CREATE_WAIT_MS in orders.ts. */
 const REQUEST_TIMEOUT_MS = 10_000
 const EXPIRES_IN_HOURS = 1
@@ -54,7 +54,7 @@ export async function createSumopodOrder({
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      'User-Agent': 'SaquIn/1.0 (+https://saquin.vercel.app)',
+      'User-Agent': 'SaquIn/1.0 (+https://saquin.rapikan.id)',
       'X-Api-Key': apiKey,
     },
     body: JSON.stringify({

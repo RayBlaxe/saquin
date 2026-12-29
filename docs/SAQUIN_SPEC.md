@@ -11,7 +11,7 @@ SaquIn (rebrand dari RayFin) adalah aplikasi keuangan pribadi berbayar: catat tr
   - API key: `FINTAR_API_KEY` (`ft_test_...` sandbox / `ft_live_...` live), hanya server-side.
   - Webhook secret: `FINTAR_WEBHOOK_SECRET` (signing secret mode yang sama).
   - `FINTAR_BASE_URL` default `https://api.fintar.id`.
-- **Domain**: `https://saquin.vercel.app`.
+- **Domain**: `https://saquin.rapikan.id`.
 - **Split Bill**: foto struk → AI ekstrak item → assign tiap item ke orang → tagihan per orang → kirim via WhatsApp deep link (`wa.me`) dan email (Resend kalau `RESEND_API_KEY` ada; fallback `mailto:`), plus catat porsi sendiri ke transaksi.
 - **Bank & e-wallet**: daftar lengkap bank Indonesia + e-wallet + paylater (lihat §6).
 - **Target skala**: 10–20 user awal. Sederhana, aman, andal — tanpa over-engineering.
@@ -150,7 +150,7 @@ Total patungan: Rp 150.000 (4 orang)
 Transfer ke {nama penalang} ya, makasih 🙏
 Dicatat pakai SaquIn
 ```
-Sertakan link `https://saquin.vercel.app/split-bill`? Tidak perlu link privat (RLS). Cukup teks.
+Sertakan link `https://saquin.rapikan.id/split-bill`? Tidak perlu link privat (RLS). Cukup teks.
 
 ### Kontak & normalisasi (`lib/contacts.ts`)
 - `normalizeWhatsApp(input)`: buang non-digit; `08xxx`→`628xxx`; `8xxx`→`628xxx`; `628xxx` tetap; `+62` → `62`. Valid jika 10–15 digit dan mulai `62`. `waLink(number, text)` → `https://wa.me/${digits}?text=${encodeURIComponent(text)}`.

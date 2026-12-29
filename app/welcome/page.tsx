@@ -16,7 +16,7 @@ const TITLE = 'SaquIn — Saku pintar, catatan rapi'
 const DESCRIPTION = `Catat pengeluaran, atur anggaran, pantau semua dompet, tanya AI, dan bagi tagihan bareng teman. Sekali bayar ${formatRupiah(PLAN.price)}, akses selamanya.`
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://saquin.vercel.app'),
+  metadataBase: new URL('https://saquin.rapikan.id'),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/welcome' },
