@@ -79,7 +79,7 @@ export async function createSumopodOrder({
   const body = asRecord(parsed)
   if (!res.ok) {
     const requestId = asText(body.request_id)
-    const detail = asText(body.message) ?? (text.trim().slice(0, 200) || 'no error message')
+    const detail = asText(body.message) ?? (text.trim().slice(0, 600) || 'no error message')
     throw new Error(
       `SumoPod ${res.status}: ${detail}${requestId ? ` (request ${requestId})` : ''}`
     )
