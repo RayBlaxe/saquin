@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, Suspense } from 'react'
-import { Loader2 } from 'lucide-react'
+import { ArrowLeft, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AuthCard } from '@/components/auth/AuthCard'
@@ -9,8 +9,13 @@ import { PriceNote } from '@/components/billing/PriceNote'
 import { FIELD_CLASS, FormError, FormField } from '@/components/shared/FormDialog'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { PLAN } from '@/lib/billing'
 import { friendlyTransactionError } from '@/lib/errorMessages'
+import { formatRupiah } from '@/lib/formatters'
 import { getSupabaseClient } from '@/lib/supabase/client'
+
+// Must match MIN_PASSWORD_LENGTH in app/api/auth/register.
+const MIN_PASSWORD_LENGTH = 8
 
 function RegisterForm() {
   const searchParams = useSearchParams()
@@ -39,8 +44,8 @@ function RegisterForm() {
       return
     }
 
-    if (password.length < 8) {
-      setError('Password minimal 8 karakter')
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password minimal ${MIN_PASSWORD_LENGTH} karakter.`)
       return
     }
 
@@ -140,7 +145,7 @@ function RegisterForm() {
             setPassword(e.target.value)
             if (error) setError('')
           }}
-          placeholder="Minimal 8 karakter"
+          placeholder={`Minimal ${MIN_PASSWORD_LENGTH} karakter`}
           autoComplete="new-password"
           className={FIELD_CLASS}
           required
@@ -180,6 +185,11 @@ function RegisterForm() {
 
       <FormError message={error} />
 
+      <p className="text-sm text-muted-foreground">
+        Setelah daftar, kamu diarahkan ke halaman aktivasi untuk bayar via QRIS{' '}
+        <span className="font-medium tabular-nums text-foreground">{formatRupiah(PLAN.price)}</span>, sekali bayar.
+      </p>
+
       <Button type="submit" disabled={isLoading} className="h-11 w-full rounded-lg shadow-none">
         {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {!isLoading ? 'Buat akun' : step === 3 ? 'Akun siap, sedang masuk...' : 'Mendaftarkan akun...'}
@@ -212,6 +222,13 @@ function RegisterFormSkeleton() {
 export default function RegisterPage() {
   return (
     <AuthCard title="Buat akun" description="Username ini jadi identitas buku kasmu dan dipakai untuk masuk.">
+      <Link
+        href="/welcome"
+        className="-mt-2 mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Kenalan dulu sama SaquIn
+      </Link>
       <Suspense fallback={<RegisterFormSkeleton />}>
         <RegisterForm />
       </Suspense>
