@@ -27,7 +27,7 @@ node marketing/profile/scripts/make-profile-kit.js   # semua PNG
 node marketing/profile/scripts/verify.js             # ukuran PNG, batas karakter, kontak
 ```
 
-Generator memakai `marketing/scripts/lib.js` (tidak mengubahnya) dan `public/mockups/`. Bio di pratinjau dibaca dari `bios.md`, jadi ubah bio di sana lalu jalankan ulang. Harga, tagline, dan contoh username `@saquinapp` ada di bagian atas `make-profile-kit.js`.
+Generator memakai `marketing/scripts/lib.js` (tidak mengubahnya) dan `public/mockups/`. Bio di pratinjau dibaca dari `bios.md`, jadi ubah bio di sana lalu jalankan ulang. Harga, tagline, dan username `@saquin.id` ada di bagian atas `make-profile-kit.js`.
 
 ## Sebelum dipublikasikan
 

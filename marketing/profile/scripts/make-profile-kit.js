@@ -12,7 +12,7 @@ const OUT = path.join(MARKETING, 'profile')
 const TAGLINE = 'Saku pintar, catatan rapi.'
 const PRICE = 'Sekali bayar Rp 15.000 · akses selamanya'
 const DOMAIN = 'saquin.rapikan.id'
-const HANDLE = '@saquinapp' // placeholder until availability is checked
+const HANDLE = '@saquin.id'
 
 // ---------- helpers ----------
 

@@ -7,6 +7,8 @@ In English: SaquIn is an Indonesian-language personal finance web app (installab
 - Situs: https://saquin.rapikan.id/welcome
 - Kontak: https://saquin.rapikan.id/kontak
 - Email: saquin@rapikan.id
+- Threads: https://www.threads.com/@saquin.id
+- Instagram: https://www.instagram.com/saquin.id/
 - Bahasa aplikasi: Indonesia
 - Mata uang: Rupiah (IDR)
 - Kategori: keuangan pribadi

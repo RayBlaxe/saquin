@@ -6,15 +6,15 @@ Batas karakter di bawah dipakai oleh `scripts/verify.js`. Batas platform bisa be
 
 | Item | Isi |
 |---|---|
-| Username pilihan 1 | `@saquinapp` |
-| Username pilihan 2 | `@saquin.id` (X tidak menerima titik, pakai `@saquin_id`) |
-| Username pilihan 3 | `@saquinofficial` |
+| Username aktif (Threads & Instagram) | `@saquin.id` |
+| Username untuk X | `@saquin_id` (X tidak menerima titik) |
+| Alternatif | `@saquinofficial` |
 | Link | `https://saquin.rapikan.id` |
 | Kontak bisnis | `saquin@rapikan.id` |
 | Lokasi | Indonesia |
 | Kategori (IG/TikTok) | Aplikasi / Keuangan |
 
-**Ketersediaan username belum dicek.** Cek manual di kelima platform, lalu pakai username yang sama di semuanya. Pratinjau PNG memakai `@saquinapp` sebagai contoh.
+Threads dan Instagram resmi sudah aktif: https://www.threads.com/@saquin.id dan https://www.instagram.com/saquin.id/. Pratinjau PNG memakai `@saquin.id`. Untuk X, daftar/cek `@saquin_id` dan pakai nama tampilan yang sama.
 
 ---
 

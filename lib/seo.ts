@@ -1,6 +1,7 @@
 import { PLAN } from '@/lib/billing'
 import { FAQ_ITEMS } from '@/lib/faq'
 import { formatRupiah } from '@/lib/formatters'
+import { INSTAGRAM_URL, THREADS_URL } from '@/lib/social'
 
 /** Public origin without a trailing slash. Read at build time. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://saquin.rapikan.id').replace(/\/+$/, '')
@@ -29,6 +30,7 @@ export const ORGANIZATION_SCHEMA: JsonLdNode = {
   url: SITE_URL,
   logo: `${SITE_URL}/icons/icon-512x512.png`,
   email: SUPPORT_EMAIL,
+  sameAs: [THREADS_URL, INSTAGRAM_URL],
 }
 
 export const WEBSITE_SCHEMA: JsonLdNode = {

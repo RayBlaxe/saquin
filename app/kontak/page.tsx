@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowLeft, Mail } from 'lucide-react'
+import { ArrowLeft, AtSign, Mail } from 'lucide-react'
+import { InstagramIcon } from '@/components/shared/SocialIcons'
 import { CONTAINER, SECTION, SECTION_TITLE } from '@/components/landing/styles'
+import { INSTAGRAM_URL, THREADS_URL } from '@/lib/social'
 import { SUPPORT_EMAIL } from '@/lib/support'
 import { cn } from '@/lib/utils'
 
@@ -65,6 +67,32 @@ export default function KontakPage() {
               <span className="tabular-nums">08.00–21.00 WIB</span>
             </span>
           </a>
+
+          <div className="mt-8">
+            <p className="text-sm font-medium text-foreground">Ikuti kabar SaquIn</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <a
+                href={THREADS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SaquIn di Threads (@saquin.id)"
+                className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:border-primary/50 hover:text-foreground"
+              >
+                <AtSign className="h-4 w-4" aria-hidden="true" />
+                Threads <span className="text-muted-foreground/80">@saquin.id</span>
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SaquIn di Instagram (@saquin.id)"
+                className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:border-primary/50 hover:text-foreground"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                Instagram <span className="text-muted-foreground/80">@saquin.id</span>
+              </a>
+            </div>
+          </div>
 
           <dl className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
             {HELP_TOPICS.map(({ title, body }) => (

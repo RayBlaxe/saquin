@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { CONTAINER } from '@/components/landing/styles'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
+import { AtSign } from 'lucide-react'
+import { InstagramIcon } from '@/components/shared/SocialIcons'
+import { INSTAGRAM_URL, THREADS_URL } from '@/lib/social'
 import { cn } from '@/lib/utils'
 
 const LINK_CLASS =
@@ -17,6 +20,28 @@ export function LandingFooter() {
           </div>
           <p className="mt-3 text-sm text-muted-foreground">Dibuat untuk keuangan yang lebih rapi</p>
           <p className="mt-1 text-sm text-muted-foreground">© 2026 SaquIn</p>
+          <div className="mt-4 flex items-center gap-2">
+            <a
+              href={THREADS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SaquIn di Threads (@saquin.id)"
+              className="flex h-10 items-center gap-2 rounded-full border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+            >
+              <AtSign className="h-4 w-4" aria-hidden="true" />
+              Threads
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SaquIn di Instagram (@saquin.id)"
+              className="flex h-10 items-center gap-2 rounded-full border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+            >
+              <InstagramIcon className="h-4 w-4" />
+              Instagram
+            </a>
+          </div>
         </div>
         <div className="-ml-3 flex items-center gap-1 sm:ml-0">
           <Link href="/login" className={LINK_CLASS}>

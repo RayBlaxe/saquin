@@ -131,7 +131,7 @@ Selalu tulis nama **SaquIn** (S dan I kapital) dan sertakan link `https://saquin
 
 **Hindari** ulasan palsu, beli backlink, dan komentar spam. Google bisa menurunkan peringkat situs karena itu.
 
-Kalau nanti ada akun resmi SaquIn di media sosial, minta developer menambahkannya sebagai `sameAs` di `ORGANIZATION_SCHEMA` (`lib/seo.ts`).
+Akun resmi SaquIn yang sudah terpasang di footer, halaman kontak, dan `sameAs` (`ORGANIZATION_SCHEMA` di `lib/seo.ts`): Threads https://www.threads.com/@saquin.id dan Instagram https://www.instagram.com/saquin.id/. Kalau nanti ada X/TikTok/YouTube resmi, tambahkan juga ke `lib/social.ts` lalu deploy ulang.
 
 ### Langkah 5: kata kunci target
 
