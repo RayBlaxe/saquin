@@ -2,6 +2,7 @@
 
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { ChevronDown, type LucideIcon } from 'lucide-react'
+import { Collapse } from '@/components/shared/Collapse'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -73,32 +74,28 @@ export function ExpandableRow({
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')}
+          className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out', open && 'rotate-180')}
         />
       </button>
-      <div
-        id={panelId}
-        role="group"
-        aria-label={`Aksi untuk ${title}`}
-        hidden={!open}
-        className="flex flex-wrap gap-2 px-4 pb-4 pt-1 md:px-5"
-      >
-        {actions.map(({ label, icon: Icon, onClick, destructive }) => (
-          <Button
-            key={label}
-            type="button"
-            variant="outline"
-            onClick={onClick}
-            className={cn(
-              'h-11 rounded-lg border-border px-3 font-medium shadow-none md:h-9',
-              destructive && 'text-expense hover:bg-expense/10'
-            )}
-          >
-            <Icon className="h-4 w-4" aria-hidden="true" />
-            {label}
-          </Button>
-        ))}
-      </div>
+      <Collapse open={open} id={panelId} role="group" aria-label={`Aksi untuk ${title}`}>
+        <div className="flex flex-wrap gap-2 px-4 pb-4 pt-1 md:px-5">
+          {actions.map(({ label, icon: Icon, onClick, destructive }) => (
+            <Button
+              key={label}
+              type="button"
+              variant="outline"
+              onClick={onClick}
+              className={cn(
+                'h-11 rounded-lg border-border px-3 font-medium shadow-none md:h-9',
+                destructive && 'text-expense hover:bg-expense/10'
+              )}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              {label}
+            </Button>
+          ))}
+        </div>
+      </Collapse>
     </li>
   )
 }

@@ -316,7 +316,7 @@ export function TransactionFormFields({
           />
         </button>
 
-        <div id={detailsId} hidden={!detailsOpen} className="space-y-4 pt-2">
+        <div id={detailsId} hidden={!detailsOpen} className="animate-panel-in space-y-4 pt-2">
           <FormField label="Merchant / toko / pihak terkait (opsional)">
             <input
               type="text"

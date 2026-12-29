@@ -9,6 +9,7 @@ import { AddBillModal } from '@/components/bills/AddBillModal'
 import { EditBillModal } from '@/components/bills/EditBillModal'
 import { PayBillModal } from '@/components/bills/PayBillModal'
 import { getTodayJakartaDateString } from '@/components/bills/billFormHelpers'
+import { Collapse } from '@/components/shared/Collapse'
 import { Meter } from '@/components/shared/Meter'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { BillsSkeleton, EmptyState, ErrorBanner } from '@/components/shared/StateFeedback'
@@ -428,7 +429,7 @@ export default function BillsPage() {
                       )}
                     </h2>
 
-                    {!isCollapsed && (
+                    <Collapse open={!isCollapsed}>
                       <ul className="divide-y divide-border border-t border-border">
                         {group.items.map((bill) => (
                           <BillCard
@@ -440,7 +441,7 @@ export default function BillsPage() {
                           />
                         ))}
                       </ul>
-                    )}
+                    </Collapse>
                   </section>
                 )
               })}
