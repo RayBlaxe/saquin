@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { MoreHorizontal, Pencil, Receipt, Trash2, X } from 'lucide-react'
 import type { Transaction } from '@/types'
@@ -21,6 +22,8 @@ interface Props {
   /** Active filter shown as a removable chip, e.g. "12 Des". */
   filterLabel?: string
   onClearFilter?: () => void
+  /** Button for the empty list when no filter is active. */
+  emptyAction?: ReactNode
 }
 
 const ICON_BUTTON =
@@ -34,6 +37,7 @@ export function RecentTransactions({
   viewAllHref,
   filterLabel,
   onClearFilter,
+  emptyAction,
 }: Props) {
   const { deletingId, onEdit, onDelete, onOpenMenu, dialogs } = useTransactionActions(onRefresh)
 
@@ -77,10 +81,17 @@ export function RecentTransactions({
             }
             action={
               filterLabel ? (
-                <Button type="button" variant="outline" onClick={onClearFilter} className="rounded-lg shadow-none">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onClearFilter}
+                  className="h-11 rounded-lg shadow-none md:h-10"
+                >
                   Hapus filter
                 </Button>
-              ) : undefined
+              ) : (
+                emptyAction
+              )
             }
           />
         ) : (

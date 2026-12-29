@@ -6,6 +6,7 @@ import { PlanStatusCard } from '@/components/billing/PlanStatusCard'
 import { HEALTH_SCORE_ANCHOR,getHealthLabel } from '@/components/dashboard/HealthScore'
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { FIELD_CLASS, FormError, FormField } from '@/components/shared/FormDialog'
+import { HelpCard } from '@/components/shared/HelpCard'
 import { PageHeader } from '@/components/shared/PageHeader'
 import { ErrorBanner, ProfileStatsSkeleton } from '@/components/shared/StateFeedback'
 import { ThemeToggle } from '@/components/shared/ThemeToggle'
@@ -342,6 +343,8 @@ export default function ProfilePage() {
             </div>
           </div>
         </section>
+
+        <HelpCard />
 
         <section aria-labelledby="security-title" className={CARD_CLASS}>
           <h2 id="security-title" className={CARD_TITLE_CLASS}>

@@ -66,7 +66,7 @@ export default function BudgetsPage() {
       const prevBudgets = await fetchBudgets(prevMonthYear)
 
       if (prevBudgets.length === 0) {
-        setCopyFeedback({ type: 'info', message: 'Tidak ada anggaran bulan lalu' })
+        setCopyFeedback({ type: 'info', message: 'Bulan lalu belum ada anggaran. Tambah kategori pertamamu dulu, ya.' })
         return
       }
 
