@@ -15,13 +15,13 @@ interface Props {
   onExpire: () => void
 }
 
-function formatCountdown(ms: number): string {
+export function formatCountdown(ms: number): string {
   const seconds = Math.ceil(ms / 1000)
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 }
 
 /** Time left in ms; null until the browser has taken over from the server render. */
-function useTimeLeft(expiresAt: string | null, onExpire: () => void): number | null {
+export function useTimeLeft(expiresAt: string | null, onExpire: () => void): number | null {
   const [timeLeft, setTimeLeft] = useState<number | null>(null)
 
   useEffect(() => {

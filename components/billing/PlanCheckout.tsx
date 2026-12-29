@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { CheckCircle2, Clock, Loader2, QrCode, RotateCcw } from 'lucide-react'
+import { CheckCircle2, Clock, ExternalLink, Loader2, QrCode, RotateCcw } from 'lucide-react'
+import { HostedPayment } from '@/components/billing/HostedPayment'
 import { QrisPayment } from '@/components/billing/QrisPayment'
 import { FIELD_CLASS } from '@/components/shared/FormDialog'
 import { Button } from '@/components/ui/button'
@@ -18,7 +19,8 @@ import { cn } from '@/lib/utils'
 const POLL_INTERVAL_MS = 3000
 /** Every nth poll asks Fintar itself, in case its webhook never arrives. */
 const REFRESH_EVERY = 5
-const REQUEST_TIMEOUT_MS = 40_000
+/** Long enough to wait for a parallel request and then try both providers. */
+const REQUEST_TIMEOUT_MS = 60_000
 
 const NETWORK_ERROR = 'Koneksi bermasalah. Periksa internet kamu lalu coba lagi.'
 const NOT_RECEIVED = 'Pembayaran belum kami terima. Kalau kamu baru saja bayar, tunggu sebentar lalu cek lagi.'
@@ -70,7 +72,7 @@ export function PlanCheckout({ configured, needsEmail, defaultEmail, initialOrde
     setPhase(latest.status)
   }, [])
 
-  // Follow the order while its QR is on screen.
+  // Follow the order while its QR or payment link is on screen.
   useEffect(() => {
     if (phase !== 'qr' || !orderId) return
     let cancelled = false
@@ -118,7 +120,7 @@ export function PlanCheckout({ configured, needsEmail, defaultEmail, initialOrde
       const data = await res.json().catch(() => null)
       if (res.ok && data?.entitled) {
         setPhase('paid')
-      } else if (res.ok && data?.status === 'pending' && data.qrString) {
+      } else if (res.ok && data?.status === 'pending' && (data.qrString || data.checkoutUrl)) {
         setOrder({
           id: data.orderId,
           amount: data.amount,
@@ -186,6 +188,8 @@ export function PlanCheckout({ configured, needsEmail, defaultEmail, initialOrde
       {error}
     </p>
   )
+  // An order paid on SumoPod's page never had a QR here.
+  const paymentNoun = order && !order.qrString ? 'pembayaran' : 'QR'
   const spinner = <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
 
   return (
@@ -227,20 +231,46 @@ export function PlanCheckout({ configured, needsEmail, defaultEmail, initialOrde
             )}
           </div>
         </>
+      ) : phase === 'qr' && order?.checkoutUrl ? (
+        <>
+          <HostedPayment order={order} onExpire={handleExpire} />
+          <div className="mt-5 space-y-3">
+            {errorText}
+            <Button asChild className={HERO_BUTTON}>
+              <a href={order.checkoutUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="h-5 w-5" aria-hidden="true" />
+                Buka halaman pembayaran
+              </a>
+            </Button>
+            <Button
+              type="button"
+              onClick={() => void handleCheck()}
+              disabled={checking}
+              className={HERO_BUTTON_SECONDARY}
+            >
+              {checking && spinner}
+              {checking ? 'Mengecek...' : 'Cek status'}
+            </Button>
+          </div>
+        </>
       ) : phase === 'expired' || phase === 'failed' ? (
         <div className="py-4 text-center">
           <Clock className="mx-auto h-12 w-12 text-hero-warning" aria-hidden="true" />
           <h2 className="mt-4 text-xl font-semibold tracking-tight">
-            {phase === 'expired' ? 'QR kedaluwarsa' : 'Pembayaran gagal'}
+            {phase === 'failed'
+              ? 'Pembayaran gagal'
+              : paymentNoun === 'QR'
+                ? 'QR kedaluwarsa'
+                : 'Pembayaran kedaluwarsa'}
           </h2>
           <p className="mt-2 text-sm text-hero-muted">
-            Belum bayar? Buat QR baru. Sudah telanjur bayar? Cek statusnya dulu, jangan bayar dua kali.
+            Belum bayar? Buat {paymentNoun} baru. Sudah telanjur bayar? Cek statusnya dulu, jangan bayar dua kali.
           </p>
           <div className="mt-6 space-y-3">
             {errorText}
             <Button type="button" onClick={handlePay} disabled={creating || checking} className={HERO_BUTTON}>
               {creating ? spinner : <RotateCcw className="h-4 w-4" aria-hidden="true" />}
-              {creating ? 'Menyiapkan QR...' : 'Buat QR baru'}
+              {creating ? `Menyiapkan ${paymentNoun}...` : `Buat ${paymentNoun} baru`}
             </Button>
             <Button
               type="button"

@@ -39,6 +39,9 @@ async function handleEvent({ id, type, data }: FintarEvent): Promise<boolean> {
   }
 
   if (type !== 'payment.paid') {
+    // Fintar may hold a payment whose create call timed out here. Its expiry must
+    // not close an order that has since moved to the fallback provider.
+    if (order.provider !== 'fintar') return true
     await closePendingOrder(order, type === 'payment.expired' ? 'expired' : 'failed')
     return true
   }

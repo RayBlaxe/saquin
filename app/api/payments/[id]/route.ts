@@ -5,6 +5,7 @@ import { getSupabaseServer } from '@/lib/supabase/server'
 const UUID_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 // GET: Status satu order milik sendiri. `?refresh=1` menanyakan langsung ke Fintar.
+// Order SumoPod selalu dibaca dari database: hanya webhook yang mengubahnya.
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const supabase = await getSupabaseServer()

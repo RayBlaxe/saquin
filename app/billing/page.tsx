@@ -6,8 +6,8 @@ import { PlanCheckout } from '@/components/billing/PlanCheckout'
 import { ReloadBanner } from '@/components/billing/ReloadBanner'
 import { isEntitlementActive, isInternalEmail } from '@/lib/billing'
 import { getEntitlement } from '@/lib/entitlements'
-import { isFintarConfigured } from '@/lib/payments/fintar'
 import { ORDER_COLUMNS, isPayable, toCheckoutOrder, type PaymentOrderRow } from '@/lib/payments/orders'
+import { isPaymentConfigured } from '@/lib/payments/providers'
 import { getSupabaseServer } from '@/lib/supabase/server'
 
 export const metadata: Metadata = { title: 'Aktivasi akses – SaquIn' }
@@ -60,7 +60,7 @@ export default async function BillingPage() {
     content = (
       <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         <PlanCheckout
-          configured={isFintarConfigured()}
+          configured={isPaymentConfigured()}
           needsEmail={!billing.profileEmail || isInternalEmail(billing.profileEmail)}
           defaultEmail={latest?.customer_email ?? ''}
           initialOrder={latest && isPayable(latest) ? toCheckoutOrder(latest) : null}

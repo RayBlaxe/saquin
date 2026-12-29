@@ -4,11 +4,15 @@ import { createHash, randomBytes } from 'node:crypto'
 import { PLAN, type CheckoutOrder, type PaymentStatus } from '@/lib/billing'
 import { grantLifetimeEntitlement } from '@/lib/entitlements'
 import { createQrisOrder, getFintarOrder } from '@/lib/payments/fintar'
+import { resolveProviderOrder } from '@/lib/payments/providers'
+import { createSumopodOrder } from '@/lib/payments/sumopod'
+import type { PaymentProvider, ProviderTransaction } from '@/lib/payments/types'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 
 export interface PaymentOrderRow {
   id: string
   user_id: string
+  provider: PaymentProvider
   provider_ref: string | null
   external_id: string
   customer_email: string | null
@@ -22,13 +26,13 @@ export interface PaymentOrderRow {
 }
 
 export const ORDER_COLUMNS =
-  'id, user_id, provider_ref, external_id, customer_email, amount, status, qr_string, checkout_url, expires_at, paid_at, created_at'
+  'id, user_id, provider, provider_ref, external_id, customer_email, amount, status, qr_string, checkout_url, expires_at, paid_at, created_at'
 
-/** How long an order without a QR counts as still being created by another request. */
+/** How long an order with nothing to pay with counts as still being created by another request. */
 const CREATE_WINDOW_MS = 30_000
 const CREATE_POLL_MS = 500
-/** How long a second request waits for the first one's QR before giving up. */
-const CREATE_WAIT_MS = 18_000
+/** How long a second request waits for the first one, which may have to try both providers. */
+const CREATE_WAIT_MS = 27_000
 /** How long after its creation an unpaid order is still checked with Fintar. */
 const RECONCILE_WINDOW_MS = 48 * 60 * 60_000
 
@@ -43,11 +47,16 @@ export function toCheckoutOrder(order: PaymentOrderRow): CheckoutOrder {
   }
 }
 
-/** A pending order whose QR can still be paid. */
+/** Whether a provider has given the order a QR or a payment page. */
+function isReady(order: PaymentOrderRow): boolean {
+  return !!order.qr_string || !!order.checkout_url
+}
+
+/** A pending order that can still be paid, by QR or on the provider's page. */
 export function isPayable(order: PaymentOrderRow): boolean {
   return (
     order.status === 'pending' &&
-    !!order.qr_string &&
+    isReady(order) &&
     !!order.expires_at &&
     new Date(order.expires_at).getTime() > Date.now()
   )
@@ -120,8 +129,10 @@ export function coversOrder(order: PaymentOrderRow, amount: number | null): bool
 /**
  * Bring an unpaid order up to date with Fintar. Orders already closed here count
  * too, since the money can arrive late. Unchanged when Fintar can't be reached.
+ * SumoPod has no status endpoint, so its orders only change through the webhook.
  */
 export async function reconcileOrder(order: PaymentOrderRow): Promise<PaymentOrderRow> {
+  if (order.provider !== 'fintar') return order
   if (order.status === 'paid' || !order.provider_ref) return order
   if (Date.now() - new Date(order.created_at).getTime() >= RECONCILE_WINDOW_MS) return order
   const transaction = await getFintarOrder(order.provider_ref)
@@ -154,7 +165,7 @@ function nextOrderId(userId: string, previousId: string | null): string {
 }
 
 /** Wait for the request that is creating this order. Null when it fails or takes too long. */
-async function waitForQr(orderId: string): Promise<PaymentOrderRow | null> {
+async function waitForReadyOrder(orderId: string): Promise<PaymentOrderRow | null> {
   const deadline = Date.now() + CREATE_WAIT_MS
   for (;;) {
     const order = await findOrder('id', orderId)
@@ -173,17 +184,17 @@ export async function findReusableOrder(
   if (latest.status !== 'pending') return { order: null, latestId: latest.id }
   if (isPayable(latest)) return { order: latest, latestId: latest.id }
 
-  if (!latest.qr_string) {
+  if (!isReady(latest)) {
     // Being created by another request right now, or left behind by one that died.
     if (Date.now() - new Date(latest.created_at).getTime() < CREATE_WINDOW_MS) {
-      const order = await waitForQr(latest.id)
+      const order = await waitForReadyOrder(latest.id)
       if (order) return { order, latestId: latest.id }
     }
     await closePendingOrder(latest, 'failed')
     return { order: null, latestId: latest.id }
   }
 
-  // The QR ran out. It may have been paid at the last second, so ask before
+  // The time to pay ran out. It may have been paid at the last second, so ask before
   // letting the user pay again.
   const current = await reconcileOrder(latest)
   if (current.status === 'paid') return { order: current, latestId: latest.id }
@@ -199,7 +210,33 @@ interface CreateOrderInput {
   customerEmail: string
 }
 
-/** Create an order and its QR. Null when that fails; the order is then closed. */
+/** Create the payment with the first provider that manages to. Throws when none does. */
+async function createTransaction(
+  order: PaymentOrderRow,
+  customer: { name: string; email: string }
+): Promise<{ provider: PaymentProvider; transaction: ProviderTransaction }> {
+  for (const provider of resolveProviderOrder()) {
+    try {
+      const transaction =
+        provider === 'sumopod'
+          ? await createSumopodOrder({ externalId: order.external_id, amount: order.amount })
+          : await createQrisOrder({
+              externalId: order.external_id,
+              idempotencyKey: order.id,
+              customerName: customer.name,
+              customerEmail: customer.email,
+              amount: order.amount,
+              description: `SaquIn ${PLAN.name} — ${PLAN.label}`,
+            })
+      return { provider, transaction }
+    } catch (error) {
+      console.error(`[payments] ${provider} create failed`, order.external_id, error)
+    }
+  }
+  throw new Error('No provider could create the payment')
+}
+
+/** Create an order and its payment. Null when that fails; the order is then closed. */
 export async function createOrder({
   userId,
   latestId,
@@ -220,22 +257,19 @@ export async function createOrder({
     .select(ORDER_COLUMNS)
     .single()
   // Unique violation: a double click got here first, so share its order.
-  if (error?.code === '23505') return waitForQr(nextOrderId(userId, latestId))
+  if (error?.code === '23505') return waitForReadyOrder(nextOrderId(userId, latestId))
   if (error) throw new Error(`Failed to create order: ${error.message}`)
   const order = data as PaymentOrderRow
 
   try {
-    const transaction = await createQrisOrder({
-      externalId: order.external_id,
-      idempotencyKey: order.id,
-      customerName,
-      customerEmail,
-      amount: order.amount,
-      description: `SaquIn ${PLAN.name} — ${PLAN.label}`,
+    const { provider, transaction } = await createTransaction(order, {
+      name: customerName,
+      email: customerEmail,
     })
     const { data: updated, error: updateError } = await admin
       .from('payment_orders')
       .update({
+        provider,
         provider_ref: transaction.id,
         qr_string: transaction.qrString,
         checkout_url: transaction.checkoutUrl,
@@ -245,7 +279,7 @@ export async function createOrder({
       .eq('id', order.id)
       .select(ORDER_COLUMNS)
       .single()
-    if (updateError) throw new Error(`Failed to save QR: ${updateError.message}`)
+    if (updateError) throw new Error(`Failed to save payment: ${updateError.message}`)
     return updated as PaymentOrderRow
   } catch (cause) {
     console.error('[payments] create failed', order.external_id, cause)

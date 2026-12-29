@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { PAYMENT_NOT_CONFIGURED_MESSAGE, isInternalEmail, isValidEmail } from '@/lib/billing'
 import { hasActiveEntitlement } from '@/lib/entitlements'
-import { isFintarConfigured } from '@/lib/payments/fintar'
 import { createOrder, findReusableOrder, type PaymentOrderRow } from '@/lib/payments/orders'
+import { isPaymentConfigured } from '@/lib/payments/providers'
 import { getSupabaseServer } from '@/lib/supabase/server'
 
 const CREATE_FAILED_MESSAGE = 'Gagal membuat pembayaran QRIS. Coba lagi sebentar lagi.'
@@ -11,7 +11,9 @@ function orderResponse(order: PaymentOrderRow) {
   if (order.status === 'paid') return NextResponse.json({ entitled: true })
   return NextResponse.json({
     orderId: order.id,
+    provider: order.provider,
     amount: order.amount,
+    // Null for SumoPod: those orders are paid at checkoutUrl.
     qrString: order.qr_string,
     checkoutUrl: order.checkout_url,
     expiresAt: order.expires_at,
@@ -32,7 +34,7 @@ export async function POST(request: NextRequest) {
     if (await hasActiveEntitlement(user.id)) {
       return NextResponse.json({ entitled: true })
     }
-    if (!isFintarConfigured()) {
+    if (!isPaymentConfigured()) {
       return NextResponse.json({ error: PAYMENT_NOT_CONFIGURED_MESSAGE }, { status: 503 })
     }
 
