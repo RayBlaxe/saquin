@@ -6,8 +6,9 @@ import { SUPPORT_EMAIL } from '@/lib/support'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Kontak & Bantuan – SaquIn',
+  title: 'Kontak & Bantuan',
   description: `Hubungi tim SaquIn lewat email ${SUPPORT_EMAIL} untuk bantuan akun, pembayaran, atau pertanyaan lain.`,
+  alternates: { canonical: '/kontak' },
 }
 
 const HELP_TOPICS = [
