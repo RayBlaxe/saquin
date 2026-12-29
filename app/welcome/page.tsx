@@ -9,40 +9,61 @@ import { LandingFooter } from '@/components/landing/LandingFooter'
 import { LandingHeader } from '@/components/landing/LandingHeader'
 import { PricingSection } from '@/components/landing/PricingSection'
 import { SplitBillSpotlight } from '@/components/landing/SplitBillSpotlight'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { PLAN } from '@/lib/billing'
 import { formatRupiah } from '@/lib/formatters'
+import {
+  FAQ_SCHEMA,
+  LANDING_BREADCRUMB_SCHEMA,
+  SHARE_IMAGE,
+  SITE_NAME,
+  softwareApplicationSchema,
+} from '@/lib/seo'
 
-const TITLE = 'SaquIn — Saku pintar, catatan rapi'
-const DESCRIPTION = `Catat pengeluaran, atur anggaran, pantau semua dompet, tanya AI, dan bagi tagihan bareng teman. Sekali bayar ${formatRupiah(PLAN.price)}, akses selamanya.`
+/** For search results: what it is and what it costs. */
+const SEARCH_TITLE = `SaquIn — Aplikasi Catatan Keuangan, Sekali Bayar ${formatRupiah(PLAN.price)}`
+const SEARCH_DESCRIPTION = `Aplikasi catatan keuangan tanpa langganan: catat pengeluaran, atur anggaran, split bill, scan struk, dan AI Advisor. ${formatRupiah(PLAN.price)} sekali bayar.`
 
-/** Rendered by scripts/compose-og.js. The price is drawn into it: re-run that script when PLAN.price changes. */
-const SHARE_IMAGE = {
-  url: '/og/saquin-og.png',
-  width: 1200,
-  height: 630,
-  alt: `SaquIn — Saku pintar, catatan rapi. Sekali bayar ${formatRupiah(PLAN.price)}, akses selamanya. Dashboard SaquIn tampil di layar HP.`,
-}
+/** For link previews, next to the share image. */
+const SHARE_TITLE = 'SaquIn — Saku pintar, catatan rapi'
+const SHARE_DESCRIPTION = `Catat pengeluaran, atur anggaran, pantau semua dompet, tanya AI, dan bagi tagihan bareng teman. Sekali bayar ${formatRupiah(PLAN.price)}, akses selamanya.`
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://saquin.rapikan.id'),
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { absolute: SEARCH_TITLE },
+  description: SEARCH_DESCRIPTION,
+  keywords: [
+    'SaquIn',
+    'aplikasi catatan keuangan',
+    'aplikasi catatan keuangan sekali bayar',
+    'aplikasi keuangan tanpa langganan',
+    'aplikasi catat pengeluaran',
+    'aplikasi split bill Indonesia',
+    'scan struk belanja',
+    'AI advisor keuangan',
+    'budgeting 50/30/20',
+  ],
   alternates: { canonical: '/welcome' },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
-    siteName: 'SaquIn',
+    siteName: SITE_NAME,
     url: '/welcome',
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     images: [SHARE_IMAGE],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: {
+    card: 'summary_large_image',
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
 }
 
 export default function WelcomePage() {
   return (
     <div id="landing">
+      <JsonLd nodes={[softwareApplicationSchema(SEARCH_DESCRIPTION), FAQ_SCHEMA, LANDING_BREADCRUMB_SCHEMA]} />
       <LandingHeader />
       <main>
         <HeroSection />

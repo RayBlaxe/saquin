@@ -28,8 +28,8 @@ export function HeroSection() {
             <span className="block">Saku pintar,</span> <span className="block">catatan rapi.</span>
           </h1>
           <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-hero-muted lg:text-lg lg:leading-relaxed">
-            Catat pengeluaran, atur anggaran, pantau semua dompet bank & e-wallet, tanya AI, scan struk, dan bagi
-            tagihan bareng teman dalam satu aplikasi.
+            Aplikasi catatan keuangan untuk catat pengeluaran, atur anggaran, pantau semua dompet bank & e-wallet,
+            tanya AI, scan struk, dan bagi tagihan bareng teman.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

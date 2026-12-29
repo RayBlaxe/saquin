@@ -86,9 +86,11 @@ export const config = {
      * - favicon.ico (favicon file)
      * - sw.js, manifest.json (PWA files)
      * - icons/ (PWA icons)
+     * - robots.txt, sitemap.xml, llms.txt, llms-full.txt (crawlers fetch them
+     *   signed out, and must not be redirected to /login)
      * - api/ (API routes might need their own auth checks)
      * - static asset extensions (.svg, .png, .jpg, .jpeg, .gif, .webp, .ico)
      */
-    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|manifest\\.json|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$|api/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|manifest\\.json|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$|api/).*)',
   ],
 }
