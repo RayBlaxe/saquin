@@ -151,8 +151,17 @@ export function verifyFintarWebhook(rawBody: string, signatureHeader: string | n
   if (!/^\d{1,12}$/.test(timestamp)) return false
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > WEBHOOK_TOLERANCE_SECONDS) return false
 
-  const expected = createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest()
-  return signatures.some(
-    (signature) => /^[0-9a-f]{64}$/i.test(signature) && timingSafeEqual(Buffer.from(signature, 'hex'), expected)
-  )
+  // Fintar's docs sign with the secret string as-is. Secrets may come as
+  // `whsec_<base64>`; accept that form decoded too, so either style verifies.
+  const keys: Array<string | Buffer> = [secret]
+  if (secret.startsWith('whsec_')) {
+    const decoded = Buffer.from(secret.slice('whsec_'.length), 'base64')
+    if (decoded.length > 0) keys.push(decoded)
+  }
+  return keys.some((key) => {
+    const expected = createHmac('sha256', key).update(`${timestamp}.${rawBody}`).digest()
+    return signatures.some(
+      (signature) => /^[0-9a-f]{64}$/i.test(signature) && timingSafeEqual(Buffer.from(signature, 'hex'), expected)
+    )
+  })
 }

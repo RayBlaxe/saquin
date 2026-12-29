@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
 
   const rawBody = await request.text()
   if (!verifyFintarWebhook(rawBody, request.headers.get('Fintar-Signature-V1'), secret)) {
+    console.error('[payments/webhook] invalid signature')
     return NextResponse.json({ error: 'Signature tidak valid.' }, { status: 401 })
   }
 
