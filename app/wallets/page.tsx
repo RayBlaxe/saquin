@@ -85,6 +85,8 @@ export default function WalletsPage() {
   const debtGroups = useMemo(() => groupWallets(accounts, DEBT_GROUPS), [accounts])
   const investmentGroups = useMemo(() => groupWallets(accounts, INVESTMENT_GROUPS), [accounts])
   const hasLiquid = liquidGroups.some((group) => group.accounts.length > 0)
+  // New accounts start with default wallets at Rp 0, and nothing else says how to fill them.
+  const needsOpeningBalance = hasLiquid && accounts.every((a) => Number(a.current_balance) === 0)
 
   const showLiquid = tab === 'all' || tab === 'liquid'
   const showDebt = tab === 'all' || tab === 'debt'
@@ -196,6 +198,17 @@ export default function WalletsPage() {
                   assets={assets}
                   avgMonthlyExpense={hasExpenseHistory ? historicalAvgExpense : null}
                 />
+              )}
+
+              {showLiquid && needsOpeningBalance && (
+                <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm text-foreground">
+                  <p className="font-semibold">Isi saldo awal dompetmu</p>
+                  <p className="mt-0.5 text-muted-foreground">
+                    Ketuk dompet yang kamu pakai, lalu pilih{' '}
+                    <span className="font-medium text-foreground">Kalibrasi saldo</span>. Dompet yang tidak kamu pakai
+                    boleh dihapus.
+                  </p>
+                </div>
               )}
 
               {showLiquid && <WalletSection title="Rekening & dompet" groups={liquidGroups} {...walletActions} />}

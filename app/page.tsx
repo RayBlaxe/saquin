@@ -4,7 +4,9 @@ import { useEffect, useState, useMemo, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { RealtimeProvider } from '@/components/dashboard/RealtimeProvider'
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader'
+import { GettingStarted } from '@/components/dashboard/GettingStarted'
 import { HeroCard } from '@/components/dashboard/HeroCard'
+import { QuickActions } from '@/components/dashboard/QuickActions'
 import { DailyBudgetCard } from '@/components/dashboard/DailyBudgetCard'
 import { NeedsWantsSavings } from '@/components/dashboard/NeedsWantsSavings'
 import { UpcomingBillsCard } from '@/components/dashboard/UpcomingBillsCard'
@@ -13,6 +15,8 @@ import { HEALTH_SCORE_ANCHOR, HealthScore } from '@/components/dashboard/HealthS
 import { RecentTransactions } from '@/components/dashboard/RecentTransactions'
 import { MonthPicker } from '@/components/shared/MonthPicker'
 import { DashboardSkeleton, ErrorBanner } from '@/components/shared/StateFeedback'
+import { Button } from '@/components/ui/button'
+import { useQuickAdd } from '@/context/QuickAddContext'
 import { useAccounts } from '@/hooks/useAccounts'
 import { useAssets } from '@/hooks/useAssets'
 import { useBudgets } from '@/hooks/useBudgets'
@@ -66,8 +70,13 @@ export default function DashboardPage() {
   const { settings: userSettings } = useUserSettings()
   const { bills, payments } = useRecurringBills()
   const { categories } = useCategories()
-  const { avgMonthlyExpense: historicalAvgExpense, hasHistory: hasExpenseHistory } =
-    useHistoricalMonthlyExpense(3)
+  const {
+    avgMonthlyExpense: historicalAvgExpense,
+    hasHistory: hasExpenseHistory,
+    loading: historyLoading,
+    error: historyError,
+  } = useHistoricalMonthlyExpense(3)
+  const openQuickAdd = useQuickAdd()
 
   // True only for the real current calendar month (WIB/local clock)
   const isCurrentMonth = useMemo(() => {
@@ -238,6 +247,22 @@ export default function DashboardPage() {
   const isInitialLoading = accountsLoading || budgetsLoading || transactionsLoading
   const loadError = accountsError || budgetsError || transactionsError || dailyExpensesError
 
+  // First steps, for new users only: someone with expenses in past months knows their way
+  // around, and an unset budget at the start of a month is no reason to bring this back.
+  const hasBalance = metrics.liquidAssets > 0
+  const hasTransaction = countedTransactions.length > 0
+  const hasBudget = metrics.totalBudgetThisMonth > 0
+  const isNewUser = !historyLoading && !historyError && !hasExpenseHistory
+  const showGettingStarted =
+    isCurrentMonth && isNewUser && !loadError && !(hasBalance && hasTransaction && hasBudget)
+
+  // A new entry is dated today, so the shortcut only fits the current month's list.
+  const emptyListAction = isCurrentMonth ? (
+    <Button type="button" variant="outline" onClick={openQuickAdd} className="h-11 rounded-lg shadow-none md:h-10">
+      Catat transaksi
+    </Button>
+  ) : undefined
+
   // The profile links to the score card, which only exists once the data is in. The hash
   // is dropped after use so that changing the month doesn't scroll down again.
   useEffect(() => {
@@ -267,6 +292,12 @@ export default function DashboardPage() {
           <DashboardSkeleton />
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {showGettingStarted && (
+              <div className="min-w-0 lg:col-span-12">
+                <GettingStarted hasBalance={hasBalance} hasTransaction={hasTransaction} hasBudget={hasBudget} />
+              </div>
+            )}
+
             <div className={cn('min-w-0', isCurrentMonth ? 'lg:col-span-7' : 'lg:col-span-12')}>
               <HeroCard
                 safeToSpendDaily={metrics.safeToSpendDaily ?? 0}
@@ -282,6 +313,11 @@ export default function DashboardPage() {
                 isPastMonth={!isCurrentMonth}
                 periodLabel={formatMonthYear(date)}
               />
+            </div>
+
+            {/* Hidden together with its wrapper on lg, or the empty cell would break the grid */}
+            <div className="min-w-0 lg:hidden">
+              <QuickActions />
             </div>
 
             {/* Daily limits only mean something for the current month */}
@@ -331,6 +367,7 @@ export default function DashboardPage() {
                 viewAllHref="/transactions"
                 filterLabel={selectedDate ? formatDateShort(selectedDate) : undefined}
                 onClearFilter={() => setSelectedDate(null)}
+                emptyAction={emptyListAction}
               />
             </div>
 

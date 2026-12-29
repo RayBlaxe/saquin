@@ -7,6 +7,7 @@ import { useRecurringBills } from '@/hooks/useRecurringBills'
 import { getDueStatus } from '@/components/bills/BillCard'
 import { ProviderLogo } from '@/components/bills/ProviderLogo'
 import { EmptyState, ErrorBanner } from '@/components/shared/StateFeedback'
+import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDateShort, formatRupiah } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
@@ -68,9 +69,9 @@ export function UpcomingBillsCard() {
           title="Belum ada tagihan aktif"
           description="Catat tagihan rutin supaya jatuh temponya ikut diperhitungkan."
           action={
-            <Link href="/bills" className="rounded-lg text-sm font-semibold text-primary hover:underline">
-              Tambah tagihan
-            </Link>
+            <Button asChild variant="outline" className="h-11 rounded-lg shadow-none md:h-10">
+              <Link href="/bills">Tambah tagihan</Link>
+            </Button>
           }
         />
       ) : (

@@ -1,4 +1,5 @@
 import { BadgeCheck } from 'lucide-react'
+import { HelpCard } from '@/components/shared/HelpCard'
 import { Button } from '@/components/ui/button'
 import { PLAN, type EntitlementRow, type PaymentStatus } from '@/lib/billing'
 import { formatRupiah, formatTimestampDate } from '@/lib/formatters'
@@ -19,6 +20,13 @@ interface Props {
 
 /** What /billing shows once the user has access. */
 export function ActiveAccess({ entitlement, orders }: Props) {
+  const duration = entitlement.expires_at
+    ? `Berlaku sampai ${formatTimestampDate(entitlement.expires_at)}`
+    : 'Akses selamanya'
+  const summary = entitlement.expires_at
+    ? 'Semua fitur SaquIn sudah terbuka.'
+    : 'Semua fitur SaquIn sudah terbuka. Tidak ada tagihan bulanan.'
+
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <section aria-labelledby="active-title" className="rounded-2xl bg-hero p-5 text-hero-foreground sm:p-7">
@@ -27,11 +35,9 @@ export function ActiveAccess({ entitlement, orders }: Props) {
           Akses Aktif
         </h1>
         <p className="mt-1 text-base">
-          {PLAN.name} ·{' '}
-          {entitlement.expires_at
-            ? `Berlaku sampai ${formatTimestampDate(entitlement.expires_at)}`
-            : 'Akses selamanya'}
+          {PLAN.name} · {duration}
         </p>
+        <p className="mt-3 text-pretty text-sm text-hero-muted">{summary}</p>
         <p className="mt-1 text-sm text-hero-muted">Aktif sejak {formatTimestampDate(entitlement.granted_at)}</p>
         <Button
           asChild
@@ -72,6 +78,8 @@ export function ActiveAccess({ entitlement, orders }: Props) {
           </ul>
         )}
       </section>
+
+      <HelpCard />
     </div>
   )
 }

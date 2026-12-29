@@ -106,7 +106,7 @@ export default function InsightsPage() {
     <RealtimeProvider>
       <div className="flex flex-col gap-6">
         <PageHeader
-          title="Profil finansial"
+          title="Insights"
           description="Pahami pola uangmu dari catatan yang kamu buat"
           month={<PeriodControl value={periodKey} onChange={setPeriodKey} />}
         />

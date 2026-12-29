@@ -203,33 +203,33 @@ export default function BillsPage() {
     })
   }
 
+  // The empty state brings its own button, so the header doesn't repeat it.
+  const showsEmptyState = !loading && !error && bills.length === 0
+  const headerActions = (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        onClick={() => openNewBill({ bill_type: 'SUBSCRIPTION' })}
+        className="h-11 rounded-lg shadow-none md:h-10"
+      >
+        <Plus className="h-4 w-4" aria-hidden="true" />
+        Langganan
+      </Button>
+      <Button type="button" onClick={() => openNewBill()} className="h-11 rounded-lg shadow-none md:h-10">
+        <Plus className="h-4 w-4" aria-hidden="true" />
+        Tagihan baru
+      </Button>
+    </>
+  )
+
   return (
     <RealtimeProvider>
       <div className="flex flex-col gap-6">
         <PageHeader
           title="Tagihan"
           description="Tagihan rutin dan langganan dalam satu tempat"
-          actions={
-            <>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => openNewBill({ bill_type: 'SUBSCRIPTION' })}
-                className="h-11 rounded-lg shadow-none md:h-10"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Langganan
-              </Button>
-              <Button
-                type="button"
-                onClick={() => openNewBill()}
-                className="h-11 rounded-lg shadow-none md:h-10"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Tagihan baru
-              </Button>
-            </>
-          }
+          actions={showsEmptyState ? undefined : headerActions}
         />
 
         {error && <ErrorBanner title="Gagal memuat tagihan" message={error} onRetry={refetch} />}

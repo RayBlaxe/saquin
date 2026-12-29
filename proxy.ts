@@ -57,7 +57,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  if (user && isGuestRoute) {
+  // The app links signed-in users to the contact page, so that one stays open to them.
+  if (user && isGuestRoute && pathname !== '/kontak') {
     // Redirect authenticated users away from the guest pages to dashboard
     const url = request.nextUrl.clone()
     url.pathname = '/'
