@@ -51,7 +51,12 @@ export async function createSumopodOrder({
 
   const res = await fetch(`${baseUrl}/api/v1/payments`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Api-Key': apiKey },
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'User-Agent': 'SaquIn/1.0 (+https://saquin.vercel.app)',
+      'X-Api-Key': apiKey,
+    },
     body: JSON.stringify({
       order_id: externalId,
       amount,
@@ -64,11 +69,19 @@ export async function createSumopodOrder({
     cache: 'no-store',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  const body = asRecord(await res.json().catch(() => null))
+  const text = await res.text().catch(() => '')
+  let parsed: unknown = null
+  try {
+    parsed = JSON.parse(text)
+  } catch {
+    // Not JSON: keep the raw snippet below for the error message.
+  }
+  const body = asRecord(parsed)
   if (!res.ok) {
     const requestId = asText(body.request_id)
+    const detail = asText(body.message) ?? (text.trim().slice(0, 200) || 'no error message')
     throw new Error(
-      `SumoPod ${res.status}: ${asText(body.message) ?? 'no error message'}${requestId ? ` (request ${requestId})` : ''}`
+      `SumoPod ${res.status}: ${detail}${requestId ? ` (request ${requestId})` : ''}`
     )
   }
 
