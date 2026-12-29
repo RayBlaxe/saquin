@@ -16,12 +16,25 @@ const WALLETS: NavItem = { href: '/wallets', label: 'Dompet', icon: Wallet }
 const LONG_PRESS_MS = 400
 
 const SLOT_CLASS =
-  'flex h-full w-full flex-col items-center justify-center gap-1 text-xs transition-colors focus-visible:-outline-offset-2'
+  'relative flex h-full w-full flex-col items-center justify-center gap-1 text-xs transition-[color,scale] duration-200 ease-out active:scale-95 focus-visible:-outline-offset-2'
 
 function slotTone(active: boolean) {
   return active
     ? 'font-semibold text-primary'
     : 'font-medium text-muted-foreground hover:text-foreground'
+}
+
+/** Bar on the dock's top edge that marks the current section. */
+function ActiveBar({ active }: { active: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'absolute top-0 h-0.5 w-8 rounded-full bg-primary transition-[opacity,scale] duration-200 ease-out',
+        active ? 'opacity-100' : 'scale-x-0 opacity-0'
+      )}
+    />
+  )
 }
 
 function DockLink({ item, pathname }: { item: NavItem; pathname: string }) {
@@ -33,6 +46,7 @@ function DockLink({ item, pathname }: { item: NavItem; pathname: string }) {
       aria-current={active ? 'page' : undefined}
       className={cn(SLOT_CLASS, slotTone(active))}
     >
+      <ActiveBar active={active} />
       <Icon className="h-5 w-5" aria-hidden="true" />
       <span>{item.label}</span>
     </Link>
@@ -105,7 +119,7 @@ export function MobileDock({ onQuickAdd }: MobileDockProps) {
               onPointerCancel={clearPressTimer}
               onContextMenu={(e) => e.preventDefault()}
               aria-label="Catat transaksi (tahan untuk opsi lain)"
-              className="flex h-12 w-12 touch-manipulation select-none items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform [-webkit-touch-callout:none] active:scale-95"
+              className="flex h-12 w-12 touch-manipulation select-none items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 ease-out [-webkit-touch-callout:none] active:scale-95"
             >
               <Plus className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
             </button>
@@ -121,6 +135,7 @@ export function MobileDock({ onQuickAdd }: MobileDockProps) {
               aria-expanded={moreOpen}
               className={cn(SLOT_CLASS, slotTone(moreActive))}
             >
+              <ActiveBar active={moreActive} />
               <Menu className="h-5 w-5" aria-hidden="true" />
               <span>Lainnya</span>
             </button>

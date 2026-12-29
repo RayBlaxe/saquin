@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { ChevronRight, CircleHelp, Mail, MessageCircle } from 'lucide-react'
-import { formatWhatsAppNumber, mailtoLink, waLink } from '@/lib/contacts'
+import { ChevronRight, CircleHelp, Mail } from 'lucide-react'
+import { mailtoLink } from '@/lib/contacts'
+import { SUPPORT_EMAIL } from '@/lib/support'
 
-const SUPPORT_EMAIL = 'mraihank23@gmail.com'
-const SUPPORT_WHATSAPP = '6285156428744'
 const GREETING = 'Halo admin SaquIn, aku butuh bantuan: '
 
 const ROW_CLASS =
@@ -19,25 +18,10 @@ export function HelpCard() {
           Butuh bantuan?
         </h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Ada kendala akun, pembayaran, atau fitur? Chat kami langsung.
+          Ada kendala akun, pembayaran, atau fitur? Email kami.
         </p>
       </div>
       <div className="divide-y divide-border">
-        <a
-          href={waLink(SUPPORT_WHATSAPP, GREETING)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={ROW_CLASS}
-        >
-          <MessageCircle className={ICON_CLASS} aria-hidden="true" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium text-foreground">WhatsApp</span>
-            <span className="block text-xs tabular-nums text-muted-foreground">
-              {formatWhatsAppNumber(SUPPORT_WHATSAPP)}
-            </span>
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-        </a>
         <a href={mailtoLink(SUPPORT_EMAIL, 'Bantuan SaquIn', GREETING)} className={ROW_CLASS}>
           <Mail className={ICON_CLASS} aria-hidden="true" />
           <span className="min-w-0 flex-1">

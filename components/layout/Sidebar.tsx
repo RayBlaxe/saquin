@@ -28,14 +28,17 @@ function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors',
+        'flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors duration-200 ease-out',
         active
           ? 'bg-surface-2 font-semibold text-foreground'
           : 'font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground'
       )}
     >
       <Icon
-        className={cn('h-4 w-4 shrink-0', active ? 'text-primary' : 'text-muted-foreground')}
+        className={cn(
+          'h-4 w-4 shrink-0 transition-colors duration-200 ease-out',
+          active ? 'text-primary' : 'text-muted-foreground'
+        )}
         aria-hidden="true"
       />
       <span className="truncate">{item.label}</span>
