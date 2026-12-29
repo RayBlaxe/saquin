@@ -27,7 +27,7 @@ function AppShellContent({ children }: Props) {
   // The paywall has no navigation: the rest of the app is still closed there.
   const isBillingPage = pathname === '/billing'
   // The public landing page brings its own header, main and footer.
-  const isLandingPage = pathname === '/welcome'
+  const isLandingPage = pathname === '/welcome' || pathname === '/kontak'
   const isBarePage = isAuthPage || isBillingPage || isLandingPage
   const isAdvisorPage = pathname === '/advisor'
   const isNarrow = NARROW_ROUTES.some(

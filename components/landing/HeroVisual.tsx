@@ -25,13 +25,13 @@ export function HeroVisual() {
       <motion.div initial={{ y: 32 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: EASE }}>
         <img
           src="/mockups/hero-phone.webp"
-          alt="Dashboard SaquIn di HP: total saldo Rp 12.450.000, diagram alokasi pengeluaran, dan daftar transaksi terbaru"
-          width={768}
-          height={1376}
+          alt="Dashboard SaquIn di HP: uang aman dibelanjakan hari ini Rp 443.503, anggaran harian, dan alokasi 50/30/20"
+          width={960}
+          height={1720}
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="relative aspect-[2/3] h-auto w-full object-cover mask-x-from-70% mask-x-to-100% mask-y-from-88% mask-y-to-100%"
+          className="relative aspect-[960/1720] h-auto w-full rounded-[2rem] border border-white/10 object-cover shadow-2xl shadow-black/40"
         />
       </motion.div>
       <ul aria-label="Termasuk di SaquIn">

@@ -4,11 +4,11 @@ export function PhoneShot({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      width={768}
-      height={1376}
+      width={960}
+      height={1720}
       loading="lazy"
       decoding="async"
-      className="mx-auto aspect-[3/4] h-auto w-full max-w-lg rounded-3xl bg-hero-deep object-cover"
+      className="mx-auto aspect-[960/1720] h-auto w-full max-w-md rounded-3xl bg-hero-deep object-cover"
     />
   )
 }

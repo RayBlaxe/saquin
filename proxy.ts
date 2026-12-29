@@ -47,7 +47,8 @@ export async function proxy(request: NextRequest) {
   const { supabase, supabaseResponse, user } = await updateSession(request)
 
   // Signed-out pages: the landing page, login and register.
-  const isGuestRoute = pathname === '/welcome' || pathname === '/login' || pathname === '/register'
+  const isGuestRoute =
+    pathname === '/welcome' || pathname === '/login' || pathname === '/register' || pathname === '/kontak'
 
   if (!user && !isGuestRoute) {
     // The root introduces the product; any other app path asks to sign in.

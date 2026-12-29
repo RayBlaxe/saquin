@@ -31,7 +31,7 @@ const QUESTIONS = [
   },
   {
     question: 'Kalau lupa password?',
-    answer: 'Hubungi admin untuk reset password. Siapkan username dan email yang kamu pakai saat bayar.',
+    answer: 'Hubungi admin SaquIn lewat email mraihank23@gmail.com atau WhatsApp 0851-5642-8744. Siapkan username dan email yang kamu pakai saat daftar/bayar supaya cepat kami bantu reset.',
   },
 ]
 

@@ -31,12 +31,12 @@ export function DevicesSection() {
 
         <img
           src="/mockups/devices.webp"
-          alt="SaquIn terbuka di laptop, tablet, dan HP dengan saldo dan transaksi yang sama"
-          width={1376}
-          height={768}
+          alt="SaquIn terbuka di laptop, tablet, dan HP menampilkan dashboard yang sama"
+          width={1536}
+          height={864}
           loading="lazy"
           decoding="async"
-          className="mt-10 aspect-[16/10] h-auto w-full rounded-3xl border border-border bg-hero-deep object-cover sm:aspect-[1376/768] lg:mt-14"
+          className="mt-10 aspect-[16/9] h-auto w-full rounded-3xl border border-border bg-hero-deep object-cover lg:mt-14"
         />
 
         <ul className="mt-10 grid gap-8 md:grid-cols-3">

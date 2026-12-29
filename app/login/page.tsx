@@ -124,7 +124,13 @@ export default function LoginPage() {
         >
           Kenalan dulu sama SaquIn
         </Link>
-        <p className="text-xs text-muted-foreground">Lupa password? Hubungi admin SaquIn.</p>
+        <p className="text-xs text-muted-foreground">
+          Lupa password?{' '}
+          <Link href="/kontak" className="font-medium text-primary underline underline-offset-4">
+            Hubungi admin SaquIn
+          </Link>
+          .
+        </p>
       </div>
       <PriceNote />
     </AuthCard>

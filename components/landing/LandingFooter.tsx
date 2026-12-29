@@ -25,6 +25,9 @@ export function LandingFooter() {
           <Link href="/register" className={LINK_CLASS}>
             Daftar
           </Link>
+          <Link href="/kontak" className={LINK_CLASS}>
+            Kontak
+          </Link>
           <ThemeToggle size="lg" className="ml-2" />
         </div>
       </div>
