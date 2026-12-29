@@ -66,7 +66,8 @@ async function requestTransaction(path: string, init: RequestInit = {}): Promise
   const body = asRecord(await res.json().catch(() => null))
   if (!res.ok) throw new Error(errorMessage(body, res.status))
 
-  const data = asRecord(body.data)
+  // Fintar returns the transaction object at the top level (no `data` wrapper).
+  const data = asRecord(body.data ?? body)
   const id = asText(data.id)
   if (!id) throw new Error('Fintar response has no transaction id')
 
