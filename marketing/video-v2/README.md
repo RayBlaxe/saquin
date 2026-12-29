@@ -57,6 +57,6 @@ Tambahkan audio trending langsung di aplikasinya, volumenya sekitar 10 sampai 20
 - Mau uji hook? Ganti 3 detik pertama dengan hook B atau C, sisanya tetap, lalu bandingkan retensi di detik ke-3.
 - Pastikan harga promo masih berlaku sebelum posting.
 
-## Versi voice-over (draft)
+## Versi voice-over natural
 
-`saquin-promo-v2-9x16-vo.mp4` = versi dengan VO draft (voice Indonesia macOS "Damayanti", rate ~220, baris 2 & 4 di-atempo 1.05–1.10), mix `loudnorm I=-14 TP=-1.5`, 32 detik. File per baris ada di `vo/1.wav`–`9.wav` (48 kHz mono) jadi gampang diganti suara lain/TTS yang lebih natural. Belum ada musik/SFX; tambahkan di aplikasi masing-masing (volume 10–20% di bawah VO).
+`saquin-promo-v2-9x16-vo.mp4` = versi dengan VO neural Indonesia (Microsoft Edge TTS `id-ID-GadisNeural`, rate +25%), baris 2/4/5/8 di-atempo 1.02–1.19 supaya pas slot, mix `loudnorm I=-14 TP=-1.5`, 32 detik. File per baris 48 kHz mono ada di `vo/1.wav`–`9.wav`; file mentah MP3 ada di `vo-edge/id-ID-GadisNeural/`. Belum ada musik/SFX; tambahkan musik trending 120 BPM di aplikasi masing-masing (10–20% di bawah VO). Kalau mau suara laki-laki, alternatifnya `id-ID-ArdiNeural`; kalau mau voice-over lebih premium, tinggal ganti `vo/*.wav` dengan hasil ElevenLabs dan mix ulang dengan perintah di atas.

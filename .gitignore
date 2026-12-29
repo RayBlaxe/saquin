@@ -17,3 +17,6 @@ sqlite_mcp_server.db
 .vercel
 .env*.txt
 # project guides are tracked for AI/human contributors
+
+.mockup-shots/
+marketing/video-v2/vo-edge/
