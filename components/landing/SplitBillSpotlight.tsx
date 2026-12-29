@@ -56,6 +56,7 @@ export function SplitBillSpotlight() {
 
         <div className="lg:order-first">
           <PhoneShot
+            facing="right"
             src="/mockups/split-bill-phone.webp"
             alt="Layar Split Bill di HP: total patungan Rp 85.800, porsi Kamu, Budi, dan Ani, serta tombol kirim via WhatsApp dan email"
           />

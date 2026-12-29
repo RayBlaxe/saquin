@@ -46,6 +46,7 @@ export function AdvisorSpotlight() {
         </div>
 
         <PhoneShot
+          facing="left"
           src="/mockups/ai-advisor-phone.webp"
           alt="Chat AI Advisor di HP: pertanyaan “Bulan ini aku boros di mana?” dijawab dengan saran batas belanja harian"
         />

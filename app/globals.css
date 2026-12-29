@@ -72,6 +72,8 @@
   --animate-dialog-out: dialog-out 0.14s ease-in forwards;
   --animate-sheet-in: sheet-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-sheet-out: sheet-out 0.16s ease-in forwards;
+  /* Idle drift of the landing hero's phone. */
+  --animate-float: float 7s ease-in-out infinite;
 
   @keyframes overlay-in {
     from { opacity: 0; }
@@ -90,6 +92,9 @@
   }
   @keyframes sheet-out {
     to { transform: translateY(100%); }
+  }
+  @keyframes float {
+    50% { translate: 0 -10px; }
   }
 }
 

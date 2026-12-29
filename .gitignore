@@ -11,6 +11,7 @@ public/worker-*.js
 backup_*.sql
 scripts/*
 !scripts/generate-icons.js
+!scripts/compose-og.js
 tsconfig.tsbuildinfo
 sqlite_mcp_server.db
 .vercel

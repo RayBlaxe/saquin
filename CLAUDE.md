@@ -21,7 +21,7 @@ Characteristics:
 
 Avoid: generic AI dashboard aesthetics, heavy gradients/glassmorphism, cards-inside-cards, random colors, inconsistent spacing, oversized headings, decorative clutter.
 
-Brand mark: `public/icons/icon.svg` (teal `#0F3D3E`, lime `#B4F461`). Regenerate app icons with `bun run gen-icons`.
+Brand mark: `public/icons/icon.svg` (teal `#0F3D3E`, lime `#CCFF00`). Regenerate app icons with `bun run gen-icons`, the share image with `node scripts/compose-og.js`.
 
 ## 3. Design System
 
