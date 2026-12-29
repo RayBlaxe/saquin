@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Copy of public/icons/icon.svg with the glyph in brand lime #CCFF00. -->
+  <rect width="512" height="512" rx="116" fill="#0F3D3E"/>
+  <rect x="5" y="5" width="502" height="502" rx="112" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="10"/>
+  <path d="M340 176C322 147 292 133 254 133C206 133 172 160 172 197C172 236 206 247 256 257C310 268 342 283 342 317C342 354 307 379 256 379C217 379 187 365 170 336" fill="none" stroke="#CCFF00" stroke-width="62" stroke-linecap="round"/>
+</svg>
