@@ -22,7 +22,7 @@ const QUESTIONS = [
   {
     question: 'Data keuanganku aman?',
     answer:
-      'Data tiap akun dipisahkan di tingkat database, jadi pengguna lain tidak bisa membuka catatanmu. Datanya juga tersimpan terenkripsi di Supabase.',
+      'Data tiap akun dipisahkan di tingkat database, jadi pengguna lain tidak bisa membuka catatanmu. AI Advisor dan scan struk mengirim teks/struk yang kamu minta ke Google Gemini hanya untuk memproses permintaanmu; tidak dipakai untuk iklan ataupun dibagikan ke pihak lain.',
   },
   {
     question: 'Bisa untuk patungan bareng teman?',

@@ -42,7 +42,7 @@ export function HeroVisual() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.5 + i * 0.12, ease: EASE }}
             className={cn(
-              'absolute flex items-center gap-1.5 rounded-full border border-hero-foreground/15 bg-hero px-2.5 py-1.5 text-xs font-medium text-hero-foreground sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm',
+              'absolute flex items-center gap-1.5 rounded-full border border-hero-foreground/25 bg-hero-foreground/[0.08] px-2.5 py-1.5 text-xs font-medium text-hero-foreground backdrop-blur-md sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm',
               position
             )}
           >

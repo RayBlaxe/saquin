@@ -35,7 +35,7 @@ const MORE_FEATURES: { icon: LucideIcon; title: string; description: string; wid
   {
     icon: WalletCards,
     title: 'Semua bank & e-wallet Indonesia',
-    description: '70+ pilihan siap pakai: bank nasional, bank daerah, e-wallet, paylater, kartu kredit, sampai uang tunai.',
+    description: '60+ pilihan siap pakai: bank nasional, bank daerah, e-wallet, paylater, kartu kredit, sampai uang tunai.',
     wide: true,
   },
   { icon: ChartPie, title: 'Anggaran & metode 50/30/20', description: 'Tahu batas aman belanja sebelum kebablasan.' },
