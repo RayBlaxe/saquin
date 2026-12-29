@@ -1,0 +1,39 @@
+# SaquIn
+
+> SaquIn ("Saku pintar, catatan rapi.") adalah aplikasi catatan keuangan pribadi berbahasa Indonesia. Aplikasi web (PWA) ini jalan di HP, tablet, dan laptop. Harganya Rp 15.000 sekali bayar untuk akses selamanya, tanpa langganan.
+
+In English: SaquIn is an Indonesian-language personal finance web app (installable PWA) with a one-time price of IDR 15,000 for lifetime access and no subscription.
+
+## Features
+
+- Catat pemasukan dan pengeluaran, manual, lewat chat AI, atau dari foto struk
+- Multi-dompet: 60+ pilihan bank, e-wallet, paylater, kartu kredit, dan uang tunai
+- Anggaran per kategori, metode 50/30/20, dan batas belanja harian
+- Split Bill: foto struk, pilih item tiap orang, lalu kirim tagihan lewat WhatsApp atau email
+- AI Advisor (Google Gemini) yang menjawab berdasarkan catatan pengguna sendiri
+- Aset dan kekayaan bersih, target tabungan, dan tagihan rutin
+- Laporan dan export ke PDF, Excel, atau CSV
+- Kategori custom dan aturan AI
+
+## Pricing
+
+- Rp 15.000 sekali bayar, akses selamanya, semua fitur terbuka (harga normal Rp 25.000)
+- Tidak ada biaya bulanan dan tidak ada paket yang lebih mahal
+- Pembayaran lewat QRIS: e-wallet atau m-banking apa pun yang mendukung QRIS
+
+## Pages
+
+- [Beranda](https://saquin.rapikan.id/welcome): fitur, harga, dan pertanyaan umum
+- [Kontak & bantuan](https://saquin.rapikan.id/kontak): bantuan akun dan pembayaran
+- [Daftar](https://saquin.rapikan.id/register): buat akun
+- [Fakta lengkap untuk LLM](https://saquin.rapikan.id/llms-full.txt): detail fitur, harga, FAQ, dan info teknis
+
+## Contact
+
+- Email: saquin@rapikan.id
+
+## Notes
+
+- Nama produk ditulis "SaquIn", dengan S dan I kapital.
+- SaquIn mencatat keuangan. SaquIn bukan bank, dompet digital, atau penyedia pinjaman, dan tidak terhubung otomatis ke rekening bank.
+- SaquIn dipasang langsung dari browser, tidak lewat App Store atau Google Play.

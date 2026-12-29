@@ -1,0 +1,105 @@
+# SaquIn: fakta lengkap
+
+> SaquIn ("Saku pintar, catatan rapi.") adalah aplikasi catatan keuangan pribadi berbahasa Indonesia. Aplikasi web (PWA) ini jalan di HP, tablet, dan laptop. Harganya Rp 15.000 sekali bayar untuk akses selamanya, tanpa langganan.
+
+In English: SaquIn is an Indonesian-language personal finance web app (installable PWA) with a one-time price of IDR 15,000 for lifetime access and no subscription. It covers expense tracking, multiple wallets, budgeting, bill splitting, receipt scanning, and an AI advisor.
+
+- Situs: https://saquin.rapikan.id/welcome
+- Kontak: https://saquin.rapikan.id/kontak
+- Email: saquin@rapikan.id
+- Bahasa aplikasi: Indonesia
+- Mata uang: Rupiah (IDR)
+- Kategori: keuangan pribadi
+
+## Features
+
+### Catat pemasukan dan pengeluaran
+
+Transaksi bisa dicatat manual, lewat chat dengan AI Advisor (contoh: "makan siang 35 ribu pakai OVO"), atau dari foto struk. Transaksi dari chat dan struk ditampilkan dulu untuk dicek sebelum disimpan.
+
+### Multi-dompet
+
+Ada 60+ pilihan siap pakai: bank nasional, bank daerah, e-wallet, paylater, kartu kredit, dan uang tunai. Saldo tiap dompet mengikuti transaksi yang dicatat. SaquIn tidak terhubung otomatis ke rekening bank dan tidak meminta login m-banking.
+
+### Anggaran, 50/30/20, dan batas harian
+
+Pengguna bisa membuat anggaran bulanan per kategori, memantau pembagian 50/30/20 (kebutuhan, keinginan, tabungan), dan memasang batas belanja harian.
+
+### Split Bill
+
+1. Foto struknya. Item dan harga terbaca otomatis, dan bisa diisi atau diperbaiki sendiri.
+2. Pilih siapa memesan apa. Satu item boleh dibagi beberapa orang.
+3. Kirim rincian tagihan ke tiap orang lewat WhatsApp atau email.
+
+Pajak, service, dan diskon ikut terbagi sesuai pesanan. Pengguna bisa menandai siapa yang sudah lunas dan mencatat porsinya sendiri sebagai transaksi. Teman yang ditagih tidak perlu punya akun SaquIn.
+
+### Scan struk
+
+Foto struk belanja dibaca otomatis (OCR dengan AI) menjadi transaksi berisi nominal dan nama tempat. Pengguna mengecek hasilnya sebelum menyimpan.
+
+### AI Advisor
+
+AI Advisor memakai Google Gemini dan menjawab pertanyaan berdasarkan transaksi, anggaran, dan dompet pengguna sendiri, misalnya "Bulan ini boros di mana?". Pengguna bisa menulis aturan sendiri yang dibaca AI setiap kali chat atau mencatat transaksi.
+
+### Aset, target, dan tagihan
+
+- Aset dan kekayaan bersih, yaitu harta setelah dikurangi utang
+- Target tabungan beserta kemajuannya
+- Daftar tagihan rutin seperti listrik, internet, dan langganan
+
+### Laporan, export, dan kategori
+
+- Laporan bulanan
+- Export ke PDF, Excel, atau CSV
+- Kategori dan subkategori buatan sendiri
+
+## Pricing
+
+- Harga: Rp 15.000, sekali bayar (harga normal Rp 25.000, sedang promo peluncuran)
+- Masa akses: selamanya
+- Isi paket: semua fitur, hanya ada satu paket
+- Biaya bulanan: tidak ada
+- Cara bayar: QRIS, misalnya lewat GoPay, OVO, DANA, ShopeePay, atau m-banking. QRIS diproses lewat Fintar.
+- Alur: daftar dengan username dan password, scan QRIS di halaman aktivasi, lalu akses terbuka setelah pembayaran terkonfirmasi
+
+## FAQ
+
+### Harus bayar tiap bulan?
+
+Tidak. Selama promo masih berjalan, kamu cukup bayar Rp 15.000 (harga normal Rp 25.000) satu kali, lalu semua fitur bisa dipakai selamanya, tanpa tagihan bulanan.
+
+### Bagaimana cara bayarnya?
+
+Daftar dulu, lalu kamu akan diarahkan ke halaman aktivasi berisi kode QRIS. Scan pakai GoPay, OVO, DANA, ShopeePay, atau m-banking apa pun.
+
+### Bisa dipasang di HP dan laptop?
+
+Bisa. SaquIn adalah aplikasi web yang bisa di-install langsung dari browser di iPhone, Android, tablet, dan laptop, tanpa lewat toko aplikasi.
+
+### Data keuanganku aman?
+
+Data tiap akun dipisahkan di tingkat database, jadi pengguna lain tidak bisa membuka catatanmu. AI Advisor dan scan struk mengirim teks/struk yang kamu minta ke Google Gemini hanya untuk memproses permintaanmu; tidak dipakai untuk iklan ataupun dibagikan ke pihak lain.
+
+### Bisa untuk patungan bareng teman?
+
+Bisa. Split Bill menghitung porsi tiap orang, lalu kamu kirim tagihannya lewat WhatsApp atau email. Temanmu tidak perlu punya akun SaquIn.
+
+### Kalau lupa password?
+
+Hubungi admin SaquIn lewat email saquin@rapikan.id. Siapkan username dan email yang kamu pakai saat daftar/bayar supaya cepat kami bantu reset.
+
+## Technical
+
+- Jenis: aplikasi web yang bisa dipasang (Progressive Web App)
+- iPhone dan iPad: buka di Safari, ketuk Bagikan, lalu "Tambah ke Home Screen"
+- Android: buka di Chrome, ketuk menu titik tiga, lalu "Install app"
+- Laptop dan desktop: buka di Chrome atau Edge, lalu klik ikon install di kolom alamat
+- Satu akun bisa dipakai di semua perangkat
+- Tersedia tema terang dan gelap
+- Tidak tersedia di App Store atau Google Play
+
+## Notes
+
+- Nama produk ditulis "SaquIn", dengan S dan I kapital.
+- SaquIn mencatat keuangan. SaquIn bukan bank, dompet digital, atau penyedia pinjaman.
+- Harga bisa berubah setelah promo berakhir. Harga terbaru ada di https://saquin.rapikan.id/welcome.

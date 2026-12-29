@@ -3,6 +3,7 @@
  * here. The server always charges PLAN.price, never an amount sent by a client.
  */
 
+/** The prices are also written out in public/llms.txt and public/llms-full.txt: update them together. */
 export const PLAN = {
   id: 'starter',
   name: 'Starter',
