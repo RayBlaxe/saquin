@@ -10,7 +10,9 @@ Rp 15.000 sekali bayar, akses selamanya (normal Rp 25.000). Promo peluncuran, sl
 | `copy/threads.md` | Caption carousel, versi pendek, thread 4 post, ide reply |
 | `copy/x.md` | Post peluncuran + thread 6 tweet, lengkap dengan gambar per tweet |
 | `copy/tiktok.md` | Skrip A (split bill) dan B (tanpa langganan) + daftar rekaman layar |
-| `video-v2/saquin-promo-v2-9x16-vo.mp4` | Promo v2 dengan VO draft, 1080×1920, 32 detik (versi tanpa VO: `saquin-promo-v2-9x16.mp4`) |
+| `video-v3/saquin-promo-v3-9x16.mp4` | **Promo utama (v3)** — alur kamera satu arah "ikuti jejaknya", VO natural + SFX halus, 1080×1920, 32 detik (versi tanpa audio: `saquin-promo-v3-9x16-silent.mp4`) |
+| `video-v3/SCRIPT.md` + `review.md` | Skrip per adegan + catatan gerak & hasil QA frame-per-frame |
+| `video-v2/saquin-promo-v2-9x16-vo.mp4` | Versi sebelumnya (v2) dengan VO natural, 1080×1920, 32 detik (versi tanpa VO: `saquin-promo-v2-9x16.mp4`) |
 | `video-v2/SCRIPT.md` | Skrip v2 dengan wordplay/diksi, hook, adegan, VO, caption & hashtag |
 | `profile/` | Kit profil sosmed: avatar, banner X/Threads/YouTube, highlight cover, mockup preview, `bios.md`, `posts.md` |
 | `content/` | Kalender 14 hari, sample post per platform, hashtag bertingkat, 20 ide tambahan |
@@ -28,6 +30,7 @@ Jalankan dari root repo (butuh `sharp` dari repo dan `ffmpeg`/`ffprobe` di `/opt
 node marketing/scripts/make-slides.js   # slides/ + assets/screenshots/
 node marketing/scripts/make-video.js    # video/ (mp4 + poster)
 node marketing/scripts/verify.js        # cek ukuran, durasi, panjang post + storyboard
+node marketing/video-v3/scripts/make-video-v3.js  # render ulang promo v3 (lihat video-v3/README.md)
 ```
 
 - Teks slide ada di `make-slides.js`, teks video di `make-video.js`. Kalau ada teks kepanjangan, build berhenti dengan pesan `overflows`.
