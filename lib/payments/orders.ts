@@ -222,7 +222,9 @@ async function createTransaction(
           ? await createSumopodOrder({ externalId: order.external_id, amount: order.amount })
           : await createQrisOrder({
               externalId: order.external_id,
-              idempotencyKey: order.id,
+              // Per-order reference: unique per row and inside the request body, so a
+              // retry can never reuse a key with a different body (Fintar answers 409).
+              idempotencyKey: order.external_id,
               customerName: customer.name,
               customerEmail: customer.email,
               amount: order.amount,
