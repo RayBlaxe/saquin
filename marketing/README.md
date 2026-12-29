@@ -10,12 +10,15 @@ Rp 15.000 sekali bayar, akses selamanya (normal Rp 25.000). Promo peluncuran, sl
 | `copy/threads.md` | Caption carousel, versi pendek, thread 4 post, ide reply |
 | `copy/x.md` | Post peluncuran + thread 6 tweet, lengkap dengan gambar per tweet |
 | `copy/tiktok.md` | Skrip A (split bill) dan B (tanpa langganan) + daftar rekaman layar |
-| `video/saquin-promo-9x16.mp4` | Draft 1080×1920, 23 detik, 30 fps, tanpa suara |
-| `video/poster.jpg` | Sampul (frame pertama) |
-| `video/storyboard.jpg` | Satu frame per adegan, buat cek cepat |
+| `video-v2/saquin-promo-v2-9x16-vo.mp4` | Promo v2 dengan VO draft, 1080×1920, 32 detik (versi tanpa VO: `saquin-promo-v2-9x16.mp4`) |
+| `video-v2/SCRIPT.md` | Skrip v2 dengan wordplay/diksi, hook, adegan, VO, caption & hashtag |
+| `profile/` | Kit profil sosmed: avatar, banner X/Threads/YouTube, highlight cover, mockup preview, `bios.md`, `posts.md` |
+| `content/` | Kalender 14 hari, sample post per platform, hashtag bertingkat, 20 ide tambahan |
 | `assets/logo.svg` | Logo dengan lime `#CCFF00` |
 | `assets/screenshots/` | Potongan HP dan multi-device dari UI asli |
 | `scripts/` | Generator dan pengecekan |
+| `video/poster.jpg` | Sampul (frame pertama) |
+| `video/storyboard.jpg` | Satu frame per adegan, buat cek cepat |
 
 ## Bikin ulang
 
