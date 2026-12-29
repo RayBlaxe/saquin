@@ -26,7 +26,9 @@ function AppShellContent({ children }: Props) {
   const isAuthPage = pathname === '/login' || pathname === '/register'
   // The paywall has no navigation: the rest of the app is still closed there.
   const isBillingPage = pathname === '/billing'
-  const isBarePage = isAuthPage || isBillingPage
+  // The public landing page brings its own header, main and footer.
+  const isLandingPage = pathname === '/welcome'
+  const isBarePage = isAuthPage || isBillingPage || isLandingPage
   const isAdvisorPage = pathname === '/advisor'
   const isNarrow = NARROW_ROUTES.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
@@ -85,7 +87,7 @@ function AppShellContent({ children }: Props) {
             <InstallPromptBanner />
           </div>
         )}
-        <main>{children}</main>
+        {isLandingPage ? children : <main>{children}</main>}
       </div>
     )
   }

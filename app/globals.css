@@ -30,6 +30,7 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
   --color-hero: var(--hero);
+  --color-hero-deep: var(--hero-deep);
   --color-hero-accent: var(--hero-accent);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
@@ -122,6 +123,8 @@
   --warning: #B45309;
   --info: #1D4ED8;
   --hero: #0F3D3E;
+  /* Backdrop of the product shots in public/mockups, so they blend into it. */
+  --hero-deep: #0C2126;
   --hero-accent: #CCFF00;
   /* The hero is dark in both themes, so text on it needs its own colors:
      --expense / --warning are too dark to read there in light mode. */
@@ -187,6 +190,11 @@
 
   html {
     color-scheme: light dark;
+  }
+
+  /* Anchor links glide on the landing page only; app navigation stays instant. */
+  html:has(#landing) {
+    scroll-behavior: smooth;
   }
 
   html, body {

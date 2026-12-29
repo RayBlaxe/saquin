@@ -24,6 +24,13 @@ async function needsPayment(supabase: SessionClient, userId: string): Promise<bo
   }
 }
 
+/** Redirect that keeps the session cookies updateSession may just have refreshed. */
+function redirectWithSession(url: URL, sessionResponse: NextResponse) {
+  const response = NextResponse.redirect(url)
+  sessionResponse.cookies.getAll().forEach((cookie) => response.cookies.set(cookie))
+  return response
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -39,20 +46,21 @@ export async function proxy(request: NextRequest) {
 
   const { supabase, supabaseResponse, user } = await updateSession(request)
 
-  const isAuthRoute = pathname === '/login' || pathname === '/register'
+  // Signed-out pages: the landing page, login and register.
+  const isGuestRoute = pathname === '/welcome' || pathname === '/login' || pathname === '/register'
 
-  if (!user && !isAuthRoute) {
-    // Redirect unauthenticated users to login page
+  if (!user && !isGuestRoute) {
+    // The root introduces the product; any other app path asks to sign in.
     const url = request.nextUrl.clone()
-    url.pathname = '/login'
+    url.pathname = pathname === '/' ? '/welcome' : '/login'
     return NextResponse.redirect(url)
   }
 
-  if (user && isAuthRoute) {
-    // Redirect authenticated users away from login/register to dashboard
+  if (user && isGuestRoute) {
+    // Redirect authenticated users away from the guest pages to dashboard
     const url = request.nextUrl.clone()
     url.pathname = '/'
-    return NextResponse.redirect(url)
+    return redirectWithSession(url, supabaseResponse)
   }
 
   // /billing stays open to everyone signed in, which also rules out a redirect loop.
@@ -61,10 +69,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = '/billing'
     url.search = ''
-    const response = NextResponse.redirect(url)
-    // Keep the session cookies updateSession may just have refreshed.
-    supabaseResponse.cookies.getAll().forEach((cookie) => response.cookies.set(cookie))
-    return response
+    return redirectWithSession(url, supabaseResponse)
   }
 
   return supabaseResponse
