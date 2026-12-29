@@ -5,17 +5,15 @@ import { formatRupiah } from '@/lib/formatters'
 export function PriceNote() {
   return (
     <div className="mt-5 border-t border-border pt-4 text-center">
-      <p className="text-sm font-medium text-foreground">
-        Sekali bayar {formatRupiah(PLAN.price)}{' '}
-        <s className="font-normal text-muted-foreground">
+      <p className="text-sm text-foreground">
+        Sekali bayar <strong className="font-semibold tabular-nums">{formatRupiah(PLAN.price)}</strong>{' '}
+        <s className="tabular-nums text-muted-foreground">
           <span className="sr-only">harga normal </span>
           {formatRupiah(PLAN.priceNormal)}
         </s>{' '}
         · akses selamanya
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Setelah daftar, kamu akan diarahkan ke halaman aktivasi.
-      </p>
+      <p className="mt-1 text-xs text-muted-foreground">Bisa dipasang di HP, tablet &amp; laptop</p>
     </div>
   )
 }

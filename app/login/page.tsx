@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AuthCard } from '@/components/auth/AuthCard'
 import { PriceNote } from '@/components/billing/PriceNote'
@@ -105,6 +106,26 @@ export default function LoginPage() {
           {isLoading ? 'Memproses...' : 'Masuk'}
         </Button>
       </form>
+
+      <div className="mt-4 text-center">
+        <p className="text-sm text-muted-foreground">
+          Belum punya akun?{' '}
+          <Link
+            href="/register"
+            className="inline-block py-2 text-base font-semibold text-primary underline underline-offset-4"
+          >
+            Daftar di sini
+          </Link>
+        </p>
+        <p className="text-xs text-muted-foreground">Setelah daftar, kamu diarahkan ke halaman aktivasi.</p>
+        <Link
+          href="/welcome"
+          className="mt-2 inline-block py-2 text-sm font-medium text-foreground underline-offset-4 hover:underline"
+        >
+          Kenalan dulu sama SaquIn
+        </Link>
+        <p className="text-xs text-muted-foreground">Lupa password? Hubungi admin SaquIn.</p>
+      </div>
       <PriceNote />
     </AuthCard>
   )
